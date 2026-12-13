@@ -1,0 +1,41 @@
+# --- ESP-IDF build output ---
+Firmware/build/
+Firmware/managed_components/
+Firmware/.cache/
+Firmware/sdkconfig.old
+*.bin
+*.elf
+*.map
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.code-workspace
+.clangd
+
+# --- KiCad ---
+PCB/.history/
+PCB/*-backups/
+PCB/*.kicad_prl
+PCB/fp-info-cache
+PCB/*.ses
+*.lck
+_autosave-*
+*.bak
+
+# --- Not published ---
+# Documentation folders (schematic/PCB previews, datasheets) stay local.
+docs/
+**/docs/
+# Internal session notes.
+HANDOFF.md
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets (never commit) ---
+.env
+*.pem
+*.key

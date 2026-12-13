@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "WaterDispenser")(type "KiCad")(uri "${KIPRJMOD}/WaterDispenser.kicad_sym")(options "")(descr "Simboli locali WaterDispenser"))
+)
