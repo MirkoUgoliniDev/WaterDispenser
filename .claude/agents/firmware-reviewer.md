@@ -14,5 +14,6 @@ Quando vieni invocato:
    - stringhe ZCL (primo byte = lunghezza) nel Basic cluster;
    - pin duplicati, strapping pin (GPIO4, 5, 8, 9, 15) e pin USB/flash su ESP32-C6;
    - mutex, ISR in IRAM, stack dei task, gestione errori `esp_err_t`;
-   - sequenza di sicurezza delle valvole bistabili (chiusura al boot, durata impulso, nSLEEP).
+   - sequenza di sicurezza delle valvole bistabili (chiusura al boot, durata impulso, nSLEEP);
+   - commenti nel codice nuovo o modificato: devono essere in inglese, chiari e corretti rispetto al codice.
 3. Rispondi in italiano con un elenco di problemi ordinati per gravita, ognuno con `file:riga`, descrizione e correzione proposta. Non modificare i file.

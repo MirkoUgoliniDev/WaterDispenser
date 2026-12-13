@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Istruzioni per Claude Code su questo repository. Rispondere e commentare in **italiano**.
+Istruzioni per Claude Code su questo repository. Rispondere in **italiano**; i commenti nel codice vanno scritti in **inglese**, chiari e precisi.
 
 ## Progetto
 
@@ -59,6 +59,7 @@ Regole in [`.claude/rules/raii-risorse.md`](.claude/rules/raii-risorse.md). In s
 - Agente [`resource-auditor`](.claude/agents/resource-auditor.md): audit in sola lettura di leak, rollback, lock e ciclo di vita dei task.
 - Agente [`zigbee-expert`](.claude/agents/zigbee-expert.md): commissioning BDB, segnali, cluster e scale ZCL, reporting, thread safety dello stack.
 - Agente [`low-power-expert`](.claude/agents/low-power-expert.md): consumi, power management, Sleepy End Device, autonomia della batteria.
+- Agente [`hardware-consistency-checker`](.claude/agents/hardware-consistency-checker.md): coerenza pin firmware/PCB, strapping pin, DRV8833 durante reset, range ADC.
 
 ## Problemi noti
 
