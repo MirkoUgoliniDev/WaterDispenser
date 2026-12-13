@@ -9,6 +9,7 @@ KiCad project of the controller board. It was generated from `Firmware/main/incl
 | `WaterDispenser.kicad_pcb` | 100 x 75 mm, 2-layer board with placed components and GND planes on both sides. **Not routed yet** |
 | `WaterDispenser.kicad_sym` + `sym-lib-table` | Local ESP32-C6-MINI-1 symbol |
 | `WaterDispenser.dsn` | Specctra export, for autorouting with Freerouting |
+| `3dmodels/` | Local 3D models not shipped with the KiCad 10 library, referenced as `${KIPRJMOD}/3dmodels/...` |
 
 The files are saved in KiCad 7 format: KiCad 10 opens them and converts them on the first save.
 
@@ -39,6 +40,23 @@ The files are saved in KiCad 7 format: KiCad 10 opens them and converts them on 
 5. **Strapping pins**: IO9 (BOOT) is also V2_IN2 and IO15 is V4_IN1. Pull-up R2 ensures a normal boot, but verify it on the prototype.
 6. **Missing**: ESD protection on USB, battery reverse-polarity protection, fuse on VM_EXT. Also check the polarity of your battery's JST connector.
 7. Check the orientation of the terminals (opening towards the edge) and of the USB/JST connectors in the 3D viewer.
+
+## 3D models
+
+Every footprint points to a STEP model, so the 3D viewer and the STEP export show the complete board:
+
+- standard parts use `${KICAD10_3DMODEL_DIR}/<lib>.3dshapes/<name>.step` from the KiCad 10 library (the old KiCad 6/7 `.wrl` paths no longer resolve);
+- **U1** (ESP32-C6-MINI-1) uses `3dmodels/ESP32-C6-MINI-1.step`, taken from the Espressif KiCad library (espressif/kicad-libraries), with offset (-6.55, -5.6, 0.5) mm to match the KiCad `RF_Module:ESP32-C6-MINI-1` footprint origin;
+- **U4–U6** (DRV8833, HTSSOP-16) use the generic `HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm.step`: the mask variant only changes the pads, not the package body;
+- **J1** (USB-C HRO TYPE-C-31-M-12) points to the official KiCad model, which is missing from the local KiCad 10 installation: install the full 3D library, or copy the STEP into `3dmodels/`, to see it;
+- JP1 (solder jumper) and H1–H4 (mounting holes) need no model.
+
+Export the board model and a render with `kicad-cli` (KiCad 10):
+
+```
+kicad-cli pcb export step --subst-models --include-tracks --include-zones --include-silkscreen --include-soldermask -o WaterDispenser.step WaterDispenser.kicad_pcb
+kicad-cli pcb render --side top --quality high --width 1600 --height 1200 -o WaterDispenser_top.png WaterDispenser.kicad_pcb
+```
 
 ## License
 
