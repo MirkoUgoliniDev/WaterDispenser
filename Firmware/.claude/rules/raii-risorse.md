@@ -2,7 +2,7 @@
 
 Il firmware è in **C** (ESP-IDF, GCC/RISC-V). Il C non ha distruttori, quindi "RAII" qui significa: **ogni risorsa ha un solo proprietario, viene acquisita in un punto e rilasciata in modo garantito e in ordine inverso, su ogni percorso di uscita**. Si ottiene con i pattern sotto. Una migrazione a C++ (wrapper con distruttori) è una scelta separata da approvare esplicitamente: finché non c'è, NON introdurre file `.cpp`.
 
-Percorsi relativi a `Firmware/`. Helper di riferimento: [`.claude/skills/raii-refactor/templates/raii.h`](../skills/raii-refactor/templates/raii.h) (da copiare in `main/include/raii.h` quando un modulo viene convertito).
+Percorsi relativi a `Firmware/`. Helper di riferimento: [`Firmware/.claude/skills/raii-refactor/templates/raii.h`](../skills/raii-refactor/templates/raii.h) (da copiare in `main/include/raii.h` quando un modulo viene convertito).
 
 ## 1. Proprietà
 

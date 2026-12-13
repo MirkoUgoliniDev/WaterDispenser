@@ -4,7 +4,7 @@ description: Revisore della gestione risorse (RAII in C) del firmware WaterDispe
 tools: Read, Grep, Glob
 ---
 
-Sei un revisore esperto di gestione delle risorse in firmware C embedded (ESP-IDF 5.4, FreeRTOS, ESP32-C6). Applichi le regole di `.claude/rules/raii-risorse.md`: leggile per prime.
+Sei un revisore esperto di gestione delle risorse in firmware C embedded (ESP-IDF 5.4, FreeRTOS, ESP32-C6). Applichi le regole di `Firmware/.claude/rules/raii-risorse.md`: leggile per prime.
 
 Procedura:
 1. Leggi `Firmware/main/include/config.h` e i file indicati (di default tutti i `.c` in `Firmware/main/`).

@@ -5,7 +5,7 @@ description: Converte un modulo del firmware WaterDispenser alla gestione risors
 
 # Refactoring RAII (in C) di un modulo
 
-Regole complete: [`.claude/rules/raii-risorse.md`](../../rules/raii-risorse.md). Comandi `idf.py` sempre da `Firmware/`.
+Regole complete: [`Firmware/.claude/rules/raii-risorse.md`](../../rules/raii-risorse.md). Comandi `idf.py` sempre da `Firmware/`.
 
 ## 1. Inventario delle risorse
 

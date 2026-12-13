@@ -12,4 +12,4 @@ Struttura del repository: `Firmware/` (progetto ESP-IDF), `PCB/` (KiCad), `scrip
 - Commenti nel codice in **inglese**, chiari e precisi (spiegano il perché, i vincoli hardware/Zigbee e le unità di misura). I messaggi di log restano coerenti con quelli del modulo. Usare `ESP_LOGx` con un `TAG` per modulo.
 - Non modificare `sdkconfig` a mano: usare `idf.py menuconfig` o `sdkconfig.defaults`.
 - Non committare `build/`, `managed_components/`, `.cache/`, `sdkconfig.old`.
-- Gestione risorse (init/deinit, mutex, task, handle, lock Zigbee): seguire `.claude/rules/raii-risorse.md`.
+- Gestione risorse (init/deinit, mutex, task, handle, lock Zigbee): seguire `Firmware/.claude/rules/raii-risorse.md`.
