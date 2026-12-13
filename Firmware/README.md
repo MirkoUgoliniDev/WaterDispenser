@@ -136,7 +136,7 @@ idf.py -p <PORT> flash monitor    # Ctrl-] to exit
 - **Valve pulses run in the Zigbee task**: each On/Off command blocks the stack for about 60 ms. Fine for single commands; move pulses to a dedicated task if sequences are added.
 - **Flow resolution**: the standard Flow Measurement cluster has a resolution of 0.1 m³/h (about 1.7 L/min). A finer value would need a manufacturer-specific attribute.
 - **Basic cluster**: version numbers and date code are placeholder values. The Identify cluster is not implemented.
-- **Pins**: GPIO4, 5, 9 and 15 are ESP32-C6 strapping/JTAG pins. nSLEEP (GPIO4) has no external pull-down and valve 2 IN2 shares GPIO9 with the BOOT button: check the DRV8833 levels during reset (PCB revision candidate).
+- **Pins**: GPIO4, 5 and 15 are ESP32-C6 strapping/JTAG pins. Since PCB rev 0.2 nSLEEP (GPIO4) has a 100k pull-down (R17) and valve 2 IN2 moved from GPIO9 (BOOT) to GPIO0. GPIO15 (valve 4 IN1) still sees the DRV8833 internal pull-down at boot: check it on the prototype.
 - Valve state is not saved: at every restart the valves are closed and the On/Off attributes start from OFF.
 - nFAULT (GPIO23) is not read yet. The factory reset button is read only at power-on.
 - The device declares itself battery powered but is an always-on End Device (no sleep): see the low-power notes before running on battery.

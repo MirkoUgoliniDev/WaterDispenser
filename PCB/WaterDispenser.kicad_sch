@@ -3088,9 +3088,22 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid c197fffe-a277-44dd-ab32-a568f59225c0))
-  (no_connect
-    (at 280.95 87.14)
-    (uuid 9ec6e6cb-5b77-45d9-8887-eb8ddcdc1078))
+  (wire
+    (pts
+      (xy 280.95 87.14)
+      (xy 278.41 87.14))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d88fe219-9d59-4b71-80af-eee1ef573648))
+  (label "V2_IN2"
+    (at 278.41 87.14 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 745abd11-46ff-4aa5-a924-dfe8cd1ae5e5))
   (wire
     (pts
       (xy 280.95 89.68)
@@ -3227,7 +3240,7 @@
       (width 0)
       (type default))
     (uuid a9cc64d1-a1ef-4d72-aafe-502593064813))
-  (label "V2_IN2_BOOT"
+  (label "IO9_BOOT"
     (at 278.41 110 180)
     (fields_autoplaced)
     (effects
@@ -3768,7 +3781,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Button_Switch_SMD:SW_SPST_TL3342"
+    (property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
       (at 240 175 0)
       (effects
         (font
@@ -3882,7 +3895,7 @@
       (width 0)
       (type default))
     (uuid 64f03e2e-eec5-4aad-bfdd-2eab2798ad9c))
-  (label "V2_IN2_BOOT"
+  (label "IO9_BOOT"
     (at 260 66.35 270)
     (fields_autoplaced)
     (effects
@@ -3910,7 +3923,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Button_Switch_SMD:SW_SPST_TL3342"
+    (property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
       (at 240 195 0)
       (effects
         (font
@@ -3937,7 +3950,7 @@
       (width 0)
       (type default))
     (uuid 1022ab94-b7f2-4ab3-9a2a-6d303cf51a08))
-  (label "V2_IN2_BOOT"
+  (label "IO9_BOOT"
     (at 232.38 195 180)
     (fields_autoplaced)
     (effects
@@ -5963,7 +5976,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 45 280 0)
       (effects
         (font
@@ -6178,7 +6191,7 @@
       (width 0)
       (type default))
     (uuid b5be51e1-ee53-442a-ba49-d1c07937ca78))
-  (label "V2_IN2_BOOT"
+  (label "V2_IN2"
     (at 122.22 280.16 180)
     (fields_autoplaced)
     (effects
@@ -7977,7 +7990,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 120 330 0)
       (effects
         (font
@@ -8048,7 +8061,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 190 330 0)
       (effects
         (font
@@ -8119,7 +8132,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 260 330 0)
       (effects
         (font
@@ -8190,7 +8203,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 330 330 0)
       (effects
         (font
@@ -8261,7 +8274,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (at 400 330 0)
       (effects
         (font
@@ -8332,7 +8345,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
       (at 440 60 0)
       (effects
         (font
@@ -8634,7 +8647,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
       (at 440 110 0)
       (effects
         (font
@@ -9007,7 +9020,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Button_Switch_SMD:SW_SPST_TL3342"
+    (property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
       (at 440 175 0)
       (effects
         (font
@@ -9340,6 +9353,77 @@
         (size 2 2))
       (justify left bottom))
     (uuid 62e47f3e-f0b3-40af-b8b8-f02ffe647879))
+  (symbol
+    (lib_id "Device:R")
+    (at 520 120 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid f259fe87-4ae1-4b10-835b-13a723d6f418)
+    (property "Reference" "R17"
+      (at 522.54 119.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100k"
+      (at 522.54 121.50 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 520 120 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 520 120 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid f96473e5-6dd6-475a-b408-862d4e9437c7))
+    (pin "2"
+      (uuid 4369a85c-e2ed-476b-a8a4-1c79f9a76821))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "R17")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 520 116.19)
+      (xy 520 113.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f24182fc-910b-4132-8864-79e5ade80d4e))
+  (label "DRV_NSLEEP"
+    (at 520 113.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 8ca31982-4880-4b45-bcc4-65a98ffff950))
+  (wire
+    (pts
+      (xy 520 123.81)
+      (xy 520 126.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid a7693e63-03cc-4cc9-9402-1f2f5b922c9c))
+  (label "GND"
+    (at 520 126.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 336f4257-1061-4dfa-a312-f9c1e6728f4b))
   (sheet_instances
     (path "/"
       (page "1"))))

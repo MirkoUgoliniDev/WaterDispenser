@@ -71,6 +71,7 @@
  * @brief Pin GPIO comune nSLEEP per i driver DRV8833.
  * Sull'ESP32-C6 (QFN40), GPIO4 è un pin generico (anche Strapping/JTAG/ADC1_CH4).
  * Evita pin problematici (8,12,13,16,17,24-30).
+ * PCB rev 0.2: R17 (100k) pulls nSLEEP low, so the DRV8833s stay asleep during reset and boot.
  */
 #define COMMON_NSLEEP_GPIO  (GPIO_NUM_4) // Common nSLEEP
 
@@ -79,7 +80,9 @@
 #define DRV1_AIN2_GPIO      (GPIO_NUM_6) // H-Bridge A, Input 2 (Valvola 1)
 
 #define DRV1_BIN1_GPIO      (GPIO_NUM_7) // H-Bridge B, Input 1 (Valvola 2)
-#define DRV1_BIN2_GPIO      (GPIO_NUM_9) // H-Bridge B, Input 2 (Valvola 2)
+// Valve 2 IN2 was on GPIO9 (BOOT strapping pin, 10k pull-up + BOOT button): moved to GPIO0 in PCB rev 0.2.
+// GPIO0 is free because the RTC clock uses the internal RC oscillator (no 32 kHz crystal on GPIO0/1).
+#define DRV1_BIN2_GPIO      (GPIO_NUM_0) // H-Bridge B, Input 2 (Valve 2)
 
 // DRV8833 - Chip 2 (Valvola 3 e 4)
 // GPIO10/11 non sono disponibili sul modulo ESP32-C6-MINI-1 usato nel PCB: Valvola 3 spostata su GPIO21/22.
