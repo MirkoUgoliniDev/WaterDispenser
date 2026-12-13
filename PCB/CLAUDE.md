@@ -15,6 +15,14 @@ Regole per il progetto KiCad del WaterDispenser. Valgono insieme al `CLAUDE.md` 
 - KiCad 10: `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe` e il suo Python (`python.exe` nella stessa cartella, modulo `pcbnew`).
 - Sbroglio: usare **sempre Freerouting** in `C:\tools\freerouting-2.6.0.jar` (Java 21+). Procedura nella skill [`route-pcb`](.claude/skills/route-pcb/SKILL.md).
 
+## Produzione (JLCPCB)
+
+- File generati da `tools/jlcpcb_export.py` (Python di KiCad, da `PCB/`) in `production/`: Gerber + drill zippati, BOM e CPL nel formato JLCPCB.
+- I codici LCSC stanno nella tabella `LCSC` dello script, per valore e footprint: un nuovo componente va aggiunto lì, verificando il codice sul catalogo.
+- I connettori (J*) li salda l'utente: restano fuori da BOM e CPL, insieme a test pad, fori, JP1 e componenti DNP.
+- Le rotazioni del CPL vanno controllate nell'anteprima di JLCPCB prima dell'ordine.
+- Regole della scheda entro le capacità standard JLCPCB a 2 strati: tracce >= 0.2 mm, clearance 0.15 mm, via 0.6/0.3 mm, rame a 0.5 mm dal bordo.
+
 ## Regole
 
 Regole complete in [`.claude/rules/kicad-pcb.md`](.claude/rules/kicad-pcb.md). In sintesi:
