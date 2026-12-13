@@ -7,7 +7,7 @@ gland 5 nut vs base (columns, standoffs): 0.000 mm3, vs lid 0.000 mm3, vs batter
 gland 6 nut vs base (columns, standoffs): 0.000 mm3, vs lid 0.000 mm3, vs battery 0.000 mm3
 gland 7 nut vs base (columns, standoffs): 0.000 mm3, vs lid 0.000 mm3, vs battery 0.000 mm3
 battery vs base: 0.000 mm3
-board model bbox X[-0.00 60.00] Y[-42.00 5.20] Z[11.19 21.60]
+board model bbox X[-0.00 60.00] Y[-42.00 5.20] Z[11.69 22.10]
 board vs base: 0.000 mm3
 board vs lid:  0.000 mm3
 board vs battery: 0.000 mm3
@@ -18,5 +18,5 @@ gland 4 nut vs board: 0.000 mm3
 gland 5 nut vs board: 0.000 mm3
 gland 6 nut vs board: 0.000 mm3
 gland 7 nut vs board: 0.000 mm3
-free height above the tallest part: 17.40 mm (lid skirt not counted)
-free height above the board top: 24.40 mm (mated JST XH plugs need ~12)
+free height above the tallest part: 16.90 mm (lid skirt not counted)
+free height above the board top: 23.90 mm (mated JST XH plugs need ~12)

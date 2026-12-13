@@ -51,7 +51,7 @@ BOARD_HOLES = [(3.5, 4.0), (56.5, 4.0), (3.5, 38.5), (56.5, 38.5)]  # H1..H4
 # Top: the ESP32-C6 antenna overhangs the board by 5.2 mm, plus clearance.
 # Right: room for the sensor gland nuts. Bottom: valve gland nuts and cables.
 IN_X0, IN_X1 = -6.0, 68.0
-IN_Y0, IN_Y1 = -8.4, 52.0
+IN_Y0, IN_Y1 = -8.4, 54.5
 
 WALL = 4.4            # wall thickness (room for the cord groove)
 FLOOR = 3.0           # floor thickness
@@ -60,7 +60,7 @@ R_OUT = 6.0           # outer vertical corner radius
 R_IN = 2.0            # inner vertical corner radius
 H = 39.0              # inner height, floor top to wall top (lid seat)
 
-STANDOFF_H = 13.0     # board bottom height above the floor (battery + pins)
+STANDOFF_H = 13.5     # board bottom height above the floor (battery + pins)
 STANDOFF_R = 3.5
 INSERT_D = 4.0        # hole for M3 heat-set inserts (e.g. M3 x 5.7, OD 4.6)
 INSERT_DEPTH = 6.5
@@ -74,9 +74,9 @@ SKIRT_T, SKIRT_H, SKIRT_GAP = 1.6, 3.0, 0.3
 LID_SCREW_D = 3.4
 CSK_D = 6.4           # M3 countersunk head (ISO 10642) + margin
 
-# Battery bay (LiPo pouch, default 103450: 10 x 34 x 50 mm), board coordinates.
-BATT_L_X, BATT_L_Y, BATT_T = 34.0, 50.0, 10.0
-BATT_CX, BATT_CY = 24.0, 18.0   # kept mostly out from under the antenna (x > 39.4)
+# Battery bay (LiPo pouch 103450 with protection board: up to 10.5 x 34 x 53 mm), board coordinates.
+BATT_L_X, BATT_L_Y, BATT_T = 34.0, 53.0, 10.5   # 103450 incl. protection board
+BATT_CX, BATT_CY = 24.0, 18.9   # kept mostly out from under the antenna (x > 39.4)
 BATT_CLEAR = 0.6
 RIB_T, RIB_LEG, RIB_H = 1.6, 6.0, 6.0
 
