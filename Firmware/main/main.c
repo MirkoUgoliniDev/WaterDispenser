@@ -399,9 +399,19 @@ static esp_err_t zb_attribute_handler(const esp_zb_zcl_set_attr_value_message_t 
             return ESP_ERR_NOT_FOUND;
     }
 
-    // Blocks the Zigbee task for one pulse (~VALVE_PULSE_DURATION_MS + 12 ms). Acceptable for a
-    // single command; move pulses to a dedicated valve task if longer sequences are added.
-    esp_err_t pulse_ret = bistable_valve_pulse(valve_to_control, desired_on_state);
+    // Low battery: refuse to OPEN (a valve opened now might not be closable later), but always
+    // CLOSE. An unknown voltage (NAN, no sample yet) does not block the command.
+    esp_err_t pulse_ret;
+    float battery_v = battery_sensor_get_voltage_V();
+    if (desired_on_state && !isnan(battery_v) && battery_v < VALVE_OPEN_MIN_BATTERY_V) {
+        ESP_LOGW(TAG, "Batteria bassa (%.2f V < %.2f V): apertura valvola %d rifiutata.",
+                 battery_v, VALVE_OPEN_MIN_BATTERY_V, valve_to_control);
+        pulse_ret = ESP_ERR_INVALID_STATE;
+    } else {
+        // Blocks the Zigbee task for one pulse (~VALVE_PULSE_DURATION_MS + 12 ms). Acceptable for a
+        // single command; move pulses to a dedicated valve task if longer sequences are added.
+        pulse_ret = bistable_valve_pulse(valve_to_control, desired_on_state);
+    }
     if (pulse_ret != ESP_OK) {
         ESP_LOGE(TAG, "Errore durante l'invio dell'impulso alla valvola %d: %s", valve_to_control, esp_err_to_name(pulse_ret));
         // The stack has already stored the requested value. Write the real valve position back

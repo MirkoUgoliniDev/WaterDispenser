@@ -353,6 +353,22 @@
       {
         "netclass": "Power",
         "pattern": "/V?_B"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VM_BOOST"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SW_BOOST"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VM_EXT_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BATT_IN"
       }
     ]
   },

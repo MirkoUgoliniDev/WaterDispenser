@@ -219,8 +219,9 @@ void bistable_valve_handler_deinit(void) {
     disable_drivers();
 
     // Keep nSLEEP and every INx as driven LOW outputs instead of calling gpio_reset_pin():
-    // reset enables the internal pull-up, which on nSLEEP would wake the DRV8833s (the PCB has
-    // no external pull-down) and on the INx would fight the driver pull-downs (~20 uA each).
+    // reset enables the internal pull-up, which on nSLEEP would fight the 100k pull-down R17
+    // (PCB rev 0.2) and could wake the DRV8833s, and on the INx would fight the driver
+    // pull-downs (~20 uA each).
     for (int i = 0; i < VALVE_ID_COUNT; i++) {
         s_valve_pin_map[i].initialized = false;
     }

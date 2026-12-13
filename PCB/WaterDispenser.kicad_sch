@@ -1254,6 +1254,395 @@
         )
         (embedded_fonts no)
       )
+    (symbol "Regulator_Switching:MT3608"
+        (exclude_from_sim no)
+        (in_bom yes)
+        (on_board yes)
+        (in_pos_files yes)
+        (duplicate_pin_numbers_are_jumpers no)
+        (property "Reference" "U"
+          (at -2.54 8.89 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+            (justify left)
+          )
+        )
+        (property "Value" "MT3608"
+          (at -3.81 6.35 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+            (justify left)
+          )
+        )
+        (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+          (at 1.27 -6.35 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+              (italic yes)
+            )
+            (justify left)
+          )
+        )
+        (property "Datasheet" "https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf"
+          (at -6.35 11.43 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "Description" "High Efficiency 1.2MHz 2A Step Up Converter, 2-24V Vin, 28V Vout, 4A current limit, 1.2MHz, SOT23-6"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "ki_keywords" "Step-Up Boost DC-DC Regulator Adjustable"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "ki_fp_filters" "SOT*23*"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (symbol "MT3608_0_1"
+          (rectangle
+            (start -5.08 5.08)
+            (end 5.08 -5.08)
+            (stroke
+              (width 0.254)
+              (type default)
+            )
+            (fill
+              (type background)
+            )
+          )
+        )
+        (symbol "MT3608_1_1"
+          (pin passive line
+            (at 7.62 2.54 180)
+            (length 2.54)
+            (name "SW"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "1"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin power_in line
+            (at 0 -7.62 90)
+            (length 2.54)
+            (name "GND"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "2"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin input line
+            (at 7.62 -2.54 180)
+            (length 2.54)
+            (name "FB"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "3"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin input line
+            (at -7.62 -2.54 0)
+            (length 2.54)
+            (name "EN"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "4"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin power_in line
+            (at -7.62 2.54 0)
+            (length 2.54)
+            (name "IN"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "5"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin no_connect line
+            (at 5.08 0 180)
+            (length 2.54)
+            (hide yes)
+            (name "NC"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "6"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+        )
+        (embedded_fonts no)
+      )
+    (symbol "Device:L"
+        (pin_numbers
+          (hide yes)
+        )
+        (pin_names
+          (offset 1.016)
+          (hide yes)
+        )
+        (exclude_from_sim no)
+        (in_bom yes)
+        (on_board yes)
+        (in_pos_files yes)
+        (duplicate_pin_numbers_are_jumpers no)
+        (property "Reference" "L"
+          (at -1.27 0 90)
+          (show_name no)
+          (do_not_autoplace no)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "Value" "L"
+          (at 1.905 0 90)
+          (show_name no)
+          (do_not_autoplace no)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "Footprint" ""
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "Datasheet" ""
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "Description" "Inductor"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "ki_keywords" "inductor choke coil reactor magnetic"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+          (at 0 0 0)
+          (show_name no)
+          (do_not_autoplace no)
+          (hide yes)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+        (symbol "L_0_1"
+          (arc
+            (start 0 2.54)
+            (mid 0.6323 1.905)
+            (end 0 1.27)
+            (stroke
+              (width 0)
+              (type default)
+            )
+            (fill
+              (type none)
+            )
+          )
+          (arc
+            (start 0 1.27)
+            (mid 0.6323 0.635)
+            (end 0 0)
+            (stroke
+              (width 0)
+              (type default)
+            )
+            (fill
+              (type none)
+            )
+          )
+          (arc
+            (start 0 0)
+            (mid 0.6323 -0.635)
+            (end 0 -1.27)
+            (stroke
+              (width 0)
+              (type default)
+            )
+            (fill
+              (type none)
+            )
+          )
+          (arc
+            (start 0 -1.27)
+            (mid 0.6323 -1.905)
+            (end 0 -2.54)
+            (stroke
+              (width 0)
+              (type default)
+            )
+            (fill
+              (type none)
+            )
+          )
+        )
+        (symbol "L_1_1"
+          (pin passive line
+            (at 0 3.81 270)
+            (length 1.27)
+            (name "1"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "1"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+          (pin passive line
+            (at 0 -3.81 90)
+            (length 1.27)
+            (name "2"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (number "2"
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+          )
+        )
+        (embedded_fonts no)
+      )
     (symbol "Device:C"
       (pin_numbers hide)
       (pin_names
@@ -6544,7 +6933,7 @@
       (width 0)
       (type default))
     (uuid aec5f805-9afc-4bd9-9ccd-d7c81c6a135a))
-  (label "VSYS"
+  (label "VM_BOOST"
     (at 52.38 250 180)
     (fields_autoplaced)
     (effects
@@ -10355,6 +10744,772 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid fec2321b-fb73-4913-8ba7-6669f319dc73))
+  (symbol
+    (lib_id "Regulator_Switching:MT3608")
+    (at 500 250 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 5c0fe213-018c-497f-a07b-eac505d2600f)
+    (property "Reference" "U8"
+      (at 503 244 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "MT3608"
+      (at 503 256.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 500 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 500 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 51cee89c-d4db-4b1d-aab3-027885b79e91))
+    (pin "2"
+      (uuid 4f499cac-ce73-453b-a1b6-13f1bcc6ee03))
+    (pin "3"
+      (uuid 15ea6fe6-2e41-4692-ac60-41cd13d4a7f5))
+    (pin "4"
+      (uuid f256151a-855e-4716-b56c-ab66ab773ad6))
+    (pin "5"
+      (uuid 41a0c854-eff8-49de-b1ab-07107bc07f1d))
+    (pin "6"
+      (uuid 0bac2c86-60f7-4ad0-b0cb-bb47f1b65b0b))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "U8")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 492.38 247.46)
+      (xy 489.84 247.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid cf2cc07d-8825-4ce2-90ef-e070735a6938))
+  (label "VSYS"
+    (at 489.84 247.46 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid c722687f-b675-42da-8269-a69b41969f93))
+  (wire
+    (pts
+      (xy 492.38 252.54)
+      (xy 489.84 252.54))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d1c8204f-5074-4d9d-8deb-eb0b6e1910f6))
+  (label "DRV_NSLEEP"
+    (at 489.84 252.54 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid f32e6a71-145d-4ecc-9bc2-fdb5c53efe58))
+  (wire
+    (pts
+      (xy 500.0 257.62)
+      (xy 500.0 260.16))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f13dfc41-4579-40dc-afc4-50d1a3cadb3c))
+  (label "GND"
+    (at 500.0 260.16 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid f022bb5f-a791-47b1-adb1-b19f998c6756))
+  (wire
+    (pts
+      (xy 507.62 247.46)
+      (xy 510.16 247.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1163351b-4eb2-44bd-819c-4dc79539ddb5))
+  (label "SW_BOOST"
+    (at 510.16 247.46 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 348b9d29-9755-4d9f-83ce-04369e0ea197))
+  (wire
+    (pts
+      (xy 507.62 252.54)
+      (xy 510.16 252.54))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f18f393c-54ab-42ed-b16f-21fb71a2d073))
+  (label "FB_BOOST"
+    (at 510.16 252.54 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid f6c58946-9c10-4853-bbf3-845f80d50d11))
+  (symbol
+    (lib_id "Device:L")
+    (at 480 230 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid c20ce150-d2bc-4f62-b2f4-6e3a1ca90a46)
+    (property "Reference" "L1"
+      (at 483 224 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4.7uH 2A"
+      (at 483 236.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Inductor_SMD:L_Bourns-SRN4018"
+      (at 480 230 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 480 230 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 906fb03c-e597-47fd-b1bc-e2f2521fefe9))
+    (pin "2"
+      (uuid 2c850f78-5f21-4679-8ece-5a42569e83ca))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "L1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 480.0 226.19)
+      (xy 480.0 223.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 8aab7eaf-fe36-46fa-9c55-b9e07d2a3b1f))
+  (label "VSYS"
+    (at 480.0 223.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 11108044-3703-4ea2-a79f-1b4a91221964))
+  (wire
+    (pts
+      (xy 480.0 233.81)
+      (xy 480.0 236.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d56a1f94-4819-426e-b337-e93886ccc648))
+  (label "SW_BOOST"
+    (at 480.0 236.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 4109c611-9c7a-46e1-89a3-988e1b6653ba))
+  (symbol
+    (lib_id "Device:D_Schottky")
+    (at 530 230 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 0adba721-94fc-484b-834a-c6fa41c282ef)
+    (property "Reference" "D3"
+      (at 533 224 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "SS14"
+      (at 533 236.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Diode_SMD:D_SOD-123"
+      (at 530 230 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 530 230 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid fe8ece13-aa94-43b1-9c0a-cb88fcda9121))
+    (pin "2"
+      (uuid 830509a8-664d-4146-b6a3-93a9f4fbc008))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "D3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 533.81 230.0)
+      (xy 536.35 230.0))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 203a3a7b-480f-4a9d-813b-99c9883d09dc))
+  (label "SW_BOOST"
+    (at 536.35 230.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid f8937fe5-7a2a-477e-9e75-74670f63b095))
+  (wire
+    (pts
+      (xy 526.19 230.0)
+      (xy 523.65 230.0))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 2966d6c0-ae69-40e3-89cc-2d8d6b167fe0))
+  (label "VM_BOOST"
+    (at 523.65 230.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 0e0175d2-7a1d-4122-ab16-a4dac7c19495))
+  (symbol
+    (lib_id "Device:R")
+    (at 545 250 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid e77b86c8-935e-4e7a-8997-8389e1b0ab14)
+    (property "Reference" "R18"
+      (at 548 244 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "68k"
+      (at 548 256.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 545 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 545 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 4280217c-fde1-4052-91a8-4b03e36065a8))
+    (pin "2"
+      (uuid e9ebaa7c-d52f-4e28-a519-16cea6399d85))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "R18")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 545.0 246.19)
+      (xy 545.0 243.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid edbe8af9-45dc-48ee-80be-f5e358279cfe))
+  (label "VM_BOOST"
+    (at 545.0 243.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid a6020203-ada6-4921-89b3-e0d40c12e23d))
+  (wire
+    (pts
+      (xy 545.0 253.81)
+      (xy 545.0 256.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1cf7fcb3-399a-416b-84c3-4248aea580fe))
+  (label "FB_BOOST"
+    (at 545.0 256.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid b0644158-f8cb-4d7d-8462-00d412c1f0d9))
+  (symbol
+    (lib_id "Device:R")
+    (at 555 250 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid d3f9daa4-1e4a-4d31-b384-aa17d6fda7a3)
+    (property "Reference" "R19"
+      (at 558 244 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 558 256.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 555 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 555 250 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 52420e15-2b80-40aa-95ad-51013a5806ef))
+    (pin "2"
+      (uuid 6141a9cd-c12d-45e0-84cf-16e692631eb7))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "R19")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 555.0 246.19)
+      (xy 555.0 243.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 45a30e47-a01a-432e-915c-1a3bfcf3a758))
+  (label "FB_BOOST"
+    (at 555.0 243.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid e0d8921c-488d-4336-bd36-822c5cfb1db6))
+  (wire
+    (pts
+      (xy 555.0 253.81)
+      (xy 555.0 256.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 31105f75-08d9-4e91-b73e-08b5f5d3fab1))
+  (label "GND"
+    (at 555.0 256.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid e72a6400-717a-4019-8954-9d6d80d179fd))
+  (symbol
+    (lib_id "Device:C")
+    (at 470 270 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 92da427f-04fb-4409-bc2d-1c69ada865bd)
+    (property "Reference" "C24"
+      (at 473 264 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10uF 16V"
+      (at 473 276.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 470 270 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 470 270 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 9facbc5e-40cd-4c6a-b663-dd53f93d1f90))
+    (pin "2"
+      (uuid 3f922fa9-3e60-4de7-b9f6-76f7084138df))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "C24")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 470.0 266.19)
+      (xy 470.0 263.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ff9c3727-6797-437f-9c4f-291771118bf2))
+  (label "VSYS"
+    (at 470.0 263.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 8153bb69-0036-4a25-92d6-7e299ba0b335))
+  (wire
+    (pts
+      (xy 470.0 273.81)
+      (xy 470.0 276.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid eb3ed346-cb61-439c-af91-1bf195ec28fe))
+  (label "GND"
+    (at 470.0 276.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 951f7f2e-fc7d-4785-b0bc-88ce5d4f32f5))
+  (symbol
+    (lib_id "Device:C")
+    (at 545 275 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid d24e2146-26ea-44ec-83a2-c31fc0bbf259)
+    (property "Reference" "C25"
+      (at 548 269 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22uF 10V"
+      (at 548 281.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 545 275 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 545 275 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid cb203b2f-890c-4069-b66b-ee990243c183))
+    (pin "2"
+      (uuid bb02bb17-986e-4cf8-95c8-05379e931815))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "C25")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 545.0 271.19)
+      (xy 545.0 268.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid db344112-c3ec-4d5e-a0a8-59e12fbcdf0f))
+  (label "VM_BOOST"
+    (at 545.0 268.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 740e7626-40e3-481f-9a8b-7cc8b94ae3ae))
+  (wire
+    (pts
+      (xy 545.0 278.81)
+      (xy 545.0 281.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 27e53472-77e5-4b08-91bf-d76ee1285afb))
+  (label "GND"
+    (at 545.0 281.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 633ef41d-2f03-427e-bfb9-732ca3785684))
+  (symbol
+    (lib_id "Device:C")
+    (at 480 295 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b9f71008-81ea-4130-b156-e02dbfe56666)
+    (property "Reference" "C26"
+      (at 483 289 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10uF 16V"
+      (at 483 301.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 480 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 480 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid abb4235d-0377-4903-a73b-8089c15be208))
+    (pin "2"
+      (uuid 11498483-4c03-463c-8541-018ba1f9e489))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "C26")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 480.0 291.19)
+      (xy 480.0 288.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 15fcf82c-137d-4e3b-9b92-477892e5d3a4))
+  (label "VM"
+    (at 480.0 288.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 5fc737e0-1848-44af-8ea9-f29897e924eb))
+  (wire
+    (pts
+      (xy 480.0 298.81)
+      (xy 480.0 301.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 01ee6ab2-541e-4d5c-9fe6-9a2c9af86b62))
+  (label "GND"
+    (at 480.0 301.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid f766dbb7-28d1-4177-841b-c95a0d9e0831))
+  (symbol
+    (lib_id "Device:C")
+    (at 495 295 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid c1c63f22-e6bd-4a5e-9494-f4143d6d9ab7)
+    (property "Reference" "C27"
+      (at 498 289 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10uF 16V"
+      (at 498 301.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 495 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 495 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 86dcf33b-0d65-4ab2-b281-afa8bc513ca4))
+    (pin "2"
+      (uuid 13871d9d-186a-476f-b14f-f940e1305cc0))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "C27")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 495.0 291.19)
+      (xy 495.0 288.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f15eadb1-8e9f-48cb-801f-783508a94cd1))
+  (label "VM"
+    (at 495.0 288.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 32e55037-0f75-45b7-b9b8-49d6d1410249))
+  (wire
+    (pts
+      (xy 495.0 298.81)
+      (xy 495.0 301.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid aaf4dc1c-5ca6-4f82-a6d1-852fff206d7e))
+  (label "GND"
+    (at 495.0 301.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 488f8af0-3799-4088-b496-8a7a39e9a89b))
+  (symbol
+    (lib_id "Device:C")
+    (at 510 295 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid cb4f7e86-e374-4ef1-860b-da8cc2b6f0fc)
+    (property "Reference" "C28"
+      (at 513 289 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10uF 16V"
+      (at 513 301.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 510 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 510 295 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 54ca1116-1973-48a4-8c4c-e1716beda280))
+    (pin "2"
+      (uuid e1296367-b582-448b-96a9-8733957ef2a1))
+    (instances
+      (project "WaterDispenser"
+        (path "/7f1aafd0-31a3-40d6-89d8-2a43fcab8cae"
+          (reference "C28")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 510.0 291.19)
+      (xy 510.0 288.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid e0b499e4-cc4c-4768-a219-988593b0a01f))
+  (label "VM"
+    (at 510.0 288.65 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 3911e949-eb0e-42a9-84a2-6ad0925a2a74))
+  (wire
+    (pts
+      (xy 510.0 298.81)
+      (xy 510.0 301.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 82006002-d9f6-44b4-a203-a8f2a31c5497))
+  (label "GND"
+    (at 510.0 301.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 04b8e5d9-3603-4b50-bd29-ccbaa11f45db))
   (sheet_instances
     (path "/"
       (page "1"))))

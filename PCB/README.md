@@ -6,7 +6,7 @@ KiCad project of the controller board. It was generated from `Firmware/main/incl
 | ---- | ------- |
 | `WaterDispenser.kicad_pro` | KiCad project, with the Default (0.2 mm) and Power (0.5 mm: supplies, GND and valve outputs) net classes |
 | `WaterDispenser.kicad_sch` | Schematic (one A2 sheet) |
-| `WaterDispenser.kicad_pcb` | 60 x 42 mm, 2-layer board, all components on the top side, GND planes on both sides. **Not routed yet** |
+| `WaterDispenser.kicad_pcb` | 60 x 42 mm, 2-layer board with 3 mm rounded corners, all components on the top side, GND planes on both sides. **Not routed yet** |
 | `WaterDispenser.kicad_sym` + `sym-lib-table` | Local ESP32-C6-MINI-1 symbol |
 | `WaterDispenser.dsn` | Specctra export, for autorouting with Freerouting |
 | `3dmodels/` | Local 3D models not shipped with the KiCad 10 library, referenced as `${KIPRJMOD}/3dmodels/...` |
@@ -21,8 +21,9 @@ The board file is saved in KiCad 10 format; the schematic is still in KiCad 7 fo
 - **Li-ion 1S battery** (J2, JST-PH, reverse-polarity protection with P-MOS Q2: drain to the connector, gate to GND, so it also lets the charger current through): MCP73831 charger at 500 mA (U2) with charge LED. Load sharing with D1 + Q1 (P-MOS): with USB connected the board runs from VBUS, otherwise from the battery (**VSYS** rail).
 - **3.3 V**: AP2112K-3.3 LDO (U3) supplied by VSYS.
 - **Battery measurement**: 100k/100k divider on IO2 (factor 2, as in the firmware).
-- **Valves**: 3 DRV8833 (U4–U6) with shared nSLEEP on IO4 and a 100k pull-down (R17), so the drivers stay asleep during reset and boot; shared nFAULT with pull-up on IO23. The 5 valves connect to JST XH connectors J4–J8 on the bottom edge.
-- **Valve supply (VM)**: through solder jumper JP1. By default (1-2) VM = VSYS; cutting 1-2 and closing 2-3 uses connector **J3 VM_EXT** (JST XH) through the resettable fuse F1 (PTC, 1 A hold), at most 10.8 V (DRV8833 limit).
+- **Valves**: 3 DRV8833 (U4–U6) with shared nSLEEP on IO4 and a 100k pull-down (R17), so the drivers stay asleep during reset and boot; next to each driver: 100 nF on VM, 10 uF bulk (C26–C28) and the VCP/VINT caps; shared nFAULT with pull-up on IO23. The 5 valves connect to JST XH connectors J4–J8 on the bottom edge.
+- **Valve boost**: MT3608 (U8, SOT-23-6) with L1 4.7 uH / 2 A, Schottky D3 (SS14), divider R18 68k / R19 10k (Vout = 0.6 V x (1 + 68k/10k) = about 4.7 V), C24 10 uF in, C25 22 uF out. EN is tied to DRV_NSLEEP, so the boost runs only during a valve pulse and is off (R17 pull-down) the rest of the time. The S211 valves are rated 4.5 V / 9 ohm (about 0.5 A, 30 ms pulse), so the coil voltage no longer depends on the battery charge.
+- **Valve supply (VM)**: through solder jumper JP1. By default (1-2) VM = VM_BOOST (output of the boost); cutting 1-2 and closing 2-3 uses connector **J3 VM_EXT** (JST XH) through the resettable fuse F1 (PTC, 1 A hold), at most 10.8 V (DRV8833 limit).
 - **Flow meter** (J9, JST XH 3 pins: VSYS, SIG, GND): 10k pull-up to 3.3 V, 1k series and 1 nF to IO3.
 - **Pressure sensor** (J10, JST XH 3 pins: VSYS, SIG, GND): to IO1 with R14 = 0R and R15 not fitted. For a 0.5–4.5 V sensor fit a divider on R14/R15.
 - **Factory reset button** (SW3, CK KMR2) on IO14, 4 M3 holes.

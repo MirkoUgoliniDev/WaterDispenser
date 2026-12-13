@@ -6,6 +6,17 @@ Istruzioni per Claude Code su questo repository. Rispondere in **italiano**; i c
 
 **WaterDispenser**: distributore d'acqua controllato via Zigbee. Una scheda **ESP32-C6** (Zigbee End Device) comanda 5 elettrovalvole bistabili tramite 3 driver DRV8833 e invia al coordinatore pressione, portata e livello batteria.
 
+### Hardware (PCB rev 0.2, dettagli in `PCB/README.md`)
+
+- Scheda 60 x 42 mm, **2 strati**, angoli arrotondati R 3 mm, componenti solo sul top; antenna del modulo sporgente dal bordo superiore.
+- Connettori JST XH (valvole J4–J8 sul bordo inferiore, sensori J9/J10, VM_EXT J3), batteria JST-PH (J2), USB-C (J1); UART solo su piazzole di test (J11: 3V3/TX/RX/GND).
+- Protezioni: USBLC6-2SC6 su USB, P-MOS contro l'inversione della batteria, PTC su VM_EXT.
+- Valvole S211 bistabili: 4.5 V, bobina 9 Ω (circa 0.5 A), impulso nominale 30 ms (firmware 50 ms), positivo = apre.
+- Alimentazione valvole: boost **MT3608** a circa 4.7 V (VM_BOOST, default di JP1), abilitato da DRV_NSLEEP: acceso solo durante l'impulso. nSLEEP ha pull-down R17 100k (driver e boost spenti durante reset/boot). 10 µF in più vicino a ogni DRV8833.
+- Valvola 2 IN2 su **GPIO0** (non più GPIO9, strapping/BOOT). Liberi solo i canali BIN1/BIN2 di U6 (eventuale sesta valvola).
+- Firmware: un comando di APERTURA viene rifiutato se la batteria è sotto `VALVE_OPEN_MIN_BATTERY_V` (3.4 V, `config.h`); la CHIUSURA viene sempre eseguita.
+- Ogni modifica a pin/net va fatta sia in `config.h` sia nello schema, poi ricontrollata con l'agente `hardware-consistency-checker`.
+
 ## Struttura
 
 ```

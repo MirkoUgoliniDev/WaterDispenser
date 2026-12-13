@@ -12,8 +12,10 @@
 #include "esp_err.h"
 #include <stdbool.h>
 
-// Durata dell'impulso per le elettrovalvole bistabili (in millisecondi)
-// Il tuo requisito è "almeno 30ms". 50ms dà un po' di margine.
+// Latching valve: S211-series bistable pulse valve, 4.5 V DC, coil 9 ohm +/-5 % at 20 C
+// (about 0.5 A per pulse), rated pulse width 30 ms. A positive pulse opens, a negative one closes.
+// The PCB supplies the coils from a 4.7 V boost (MT3608, enabled by nSLEEP), so the coil gets
+// about 4.5 V whatever the battery voltage. 50 ms gives margin over the rated 30 ms.
 #define VALVE_PULSE_DURATION_MS 50
 
 // Safety floor: shorter pulses may not switch the latching valve reliably.

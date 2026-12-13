@@ -103,5 +103,13 @@
  */
 #define DRV_NFAULT_GPIO     (GPIO_NUM_23)
 
+/**
+ * @brief Minimum battery voltage (V) to accept an OPEN command.
+ * Below this the battery may not sustain the valve pulse (about 0.5 A through the boost), and a
+ * valve opened now might not be closable later. CLOSE commands are always executed.
+ * On USB power the measured VBAT is the charger voltage (about 4.2 V), so opening is allowed.
+ */
+#define VALVE_OPEN_MIN_BATTERY_V    (3.4f)
+
 
 #endif // CONFIG_H
