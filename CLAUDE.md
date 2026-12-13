@@ -47,10 +47,18 @@ Le regole complete sono in [`.claude/rules/esp-idf-firmware.md`](.claude/rules/e
 - al boot tutte le valvole vanno chiuse; non ridurre `VALVE_PULSE_DURATION_MS` sotto 30 ms;
 - non modificare `sdkconfig` a mano; non committare `build/`, `managed_components/`, `.cache/`, `sdkconfig.old`.
 
+### Gestione risorse (RAII in C)
+
+Regole in [`.claude/rules/raii-risorse.md`](.claude/rules/raii-risorse.md). In sintesi: un solo proprietario per risorsa; init con un unico cleanup (`ESP_GOTO_ON_ERROR` + `err:`) e rilascio in ordine inverso; `deinit` idempotenti; mutex e lock Zigbee con ambito (`SCOPED_MUTEX`, `SCOPED_ZB_LOCK` da `raii.h`); niente `vTaskDelete` esterno su task che possono tenere un mutex; DRV8833 sempre riportati in sleep su ogni percorso. Il firmware resta in C: una migrazione a C++ va approvata esplicitamente.
+
 ## Strumenti Claude
 
 - Skill [`build-flash`](.claude/skills/build-flash/SKILL.md): build, flash, monitor ed erase della scheda.
+- Skill [`raii-refactor`](.claude/skills/raii-refactor/SKILL.md): conversione di un modulo ai pattern RAII in C (template `raii.h` incluso).
 - Agente [`firmware-reviewer`](.claude/agents/firmware-reviewer.md): revisione in sola lettura delle modifiche a `Firmware/main/` (concorrenza, Zigbee, scale ZCL, pin).
+- Agente [`resource-auditor`](.claude/agents/resource-auditor.md): audit in sola lettura di leak, rollback, lock e ciclo di vita dei task.
+- Agente [`zigbee-expert`](.claude/agents/zigbee-expert.md): commissioning BDB, segnali, cluster e scale ZCL, reporting, thread safety dello stack.
+- Agente [`low-power-expert`](.claude/agents/low-power-expert.md): consumi, power management, Sleepy End Device, autonomia della batteria.
 
 ## Problemi noti
 
