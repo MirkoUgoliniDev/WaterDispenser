@@ -17,12 +17,12 @@ The board file is saved in KiCad 10 format; the schematic is still in KiCad 7 fo
 ## Blocks
 
 - **MCU**: ESP32-C6-MINI-1 (U1). The antenna part of the module overhangs the top edge (Espressif "antenna outside the board" layout), so its keep-out area is off the board. EN (SW1) and BOOT (SW2) buttons (CK KMR2), pull-ups on EN, IO8 and IO9.
-- **USB-C** (J1): power and programming through the native USB (IO12/IO13), CC with 5.1k.
-- **Li-ion 1S battery** (J2, JST-PH): MCP73831 charger at 500 mA (U2) with charge LED. Load sharing with D1 + Q1 (P-MOS): with USB connected the board runs from VBUS, otherwise from the battery (**VSYS** rail).
+- **USB-C** (J1): power and programming through the native USB (IO12/IO13), CC with 5.1k; USBLC6-2SC6 (U7) protects D+, D- and VBUS against ESD.
+- **Li-ion 1S battery** (J2, JST-PH, reverse-polarity protection with P-MOS Q2: drain to the connector, gate to GND, so it also lets the charger current through): MCP73831 charger at 500 mA (U2) with charge LED. Load sharing with D1 + Q1 (P-MOS): with USB connected the board runs from VBUS, otherwise from the battery (**VSYS** rail).
 - **3.3 V**: AP2112K-3.3 LDO (U3) supplied by VSYS.
 - **Battery measurement**: 100k/100k divider on IO2 (factor 2, as in the firmware).
 - **Valves**: 3 DRV8833 (U4–U6) with shared nSLEEP on IO4 and a 100k pull-down (R17), so the drivers stay asleep during reset and boot; shared nFAULT with pull-up on IO23. The 5 valves connect to JST XH connectors J4–J8 on the bottom edge.
-- **Valve supply (VM)**: through solder jumper JP1. By default (1-2) VM = VSYS; cutting 1-2 and closing 2-3 uses connector **J3 VM_EXT** (JST XH), at most 10.8 V (DRV8833 limit).
+- **Valve supply (VM)**: through solder jumper JP1. By default (1-2) VM = VSYS; cutting 1-2 and closing 2-3 uses connector **J3 VM_EXT** (JST XH) through the resettable fuse F1 (PTC, 1 A hold), at most 10.8 V (DRV8833 limit).
 - **Flow meter** (J9, JST XH 3 pins: VSYS, SIG, GND): 10k pull-up to 3.3 V, 1k series and 1 nF to IO3.
 - **Pressure sensor** (J10, JST XH 3 pins: VSYS, SIG, GND): to IO1 with R14 = 0R and R15 not fitted. For a 0.5–4.5 V sensor fit a divider on R14/R15.
 - **Factory reset button** (SW3, CK KMR2) on IO14, 4 M3 holes.
@@ -45,7 +45,7 @@ All external connections use **JST XH, 2.5 mm pitch, vertical** (B2B-XH-A / B3B-
 3. **Valve voltage**: check the voltage of your latching valves. Above 4.2 V use VM_EXT; above 10.8 V the DRV8833 is not enough.
 4. **Sensors**: they are supplied from VSYS (3.0–5 V). A pressure sensor or flow meter that needs a stable 5 V requires a dedicated boost converter.
 5. **Strapping pins**: IO9 now only carries BOOT. IO15 is still V4_IN1 and sees the DRV8833 internal pull-down at boot: verify it on the prototype.
-6. **Missing**: ESD protection on USB, battery reverse-polarity protection, fuse on VM_EXT. Also check the polarity of your battery's JST connector.
+6. **Battery connector**: Q2 protects against a reversed battery, but check the polarity of your battery's JST plug anyway (it is not standardised).
 7. Check the orientation of the JST connectors (latch side) and of the USB-C connector in the 3D viewer.
 8. Silkscreen: passive designators are on F.Fab only; a few overlaps remain and are cleaned up during routing.
 
