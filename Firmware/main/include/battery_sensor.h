@@ -50,8 +50,18 @@ esp_err_t battery_sensor_init_and_start(
 );
 
 
+/**
+ * Value returned by the percentage getters while no valid sample is available (module not
+ * initialized, first sample not taken yet, mutex timeout). 0xFF is also the ZCL "invalid"
+ * value of BatteryPercentageRemaining, so it can be passed to Zigbee unchanged.
+ */
+#define BATTERY_PERCENTAGE_UNKNOWN (0xFF)
+
+/** Battery voltage in volts, or NAN when no valid sample is available. */
 float battery_sensor_get_voltage_V(void);
+/** Battery charge 0..100 %, or BATTERY_PERCENTAGE_UNKNOWN. */
 uint8_t battery_sensor_get_percentage(void);
+/** Battery charge in ZCL units 0..200 (0.5 % steps), or BATTERY_PERCENTAGE_UNKNOWN. */
 uint8_t battery_sensor_get_zigbee_percentage(void);
 void battery_sensor_deinit(void);
 

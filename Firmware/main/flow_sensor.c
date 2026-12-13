@@ -6,6 +6,7 @@
 #include "esp_system.h"      
 #include "driver/gpio.h"     
 #include "esp_log.h"       
+#include <math.h>
 
 // Includi FreeRTOS.h PRIMA di qualsiasi altro header specifico di FreeRTOS
 #include "freertos/FreeRTOS.h"
@@ -16,7 +17,8 @@
 // --- Costanti e Definizioni Statiche ---
 static const char *TAG = "flow_sensor_module";
 
-#define FLOW_SENSOR_TASK_STACK_SIZE 2048
+// 3 KB: the task logs floats ("%.2f"), and newlib float formatting needs ~1.5 KB of stack.
+#define FLOW_SENSOR_TASK_STACK_SIZE 3072
 #define FLOW_SENSOR_TASK_PRIORITY   5
 
 // --- Variabili Statiche del Modulo ---
@@ -81,18 +83,22 @@ static void flow_sensor_task(void *pvParameters) {
             liters_this_interval = (float)current_interval_pulses / s_k_factor_pulses_per_liter;
         }
 
+        // Copy the total while holding the mutex: flow_sensor_reset_total_liters() may change
+        // it from another task, so it must not be read again for the log below.
+        float total_liters = 0.0f;
         if (xSemaphoreTake(s_data_mutex, portMAX_DELAY) == pdTRUE) {
             s_current_flow_rate_L_min = flow_rate_L_per_min;
             s_total_liters_measured += liters_this_interval;
+            total_liters = s_total_liters_measured;
             xSemaphoreGive(s_data_mutex);
         }
 
         if (s_simulate_data) {
             ESP_LOGI(TAG, "[SIMULATO] Impulsi: %" PRIu32 ", Flusso: %.2f L/min, Totale: %.2f L",
-                     current_interval_pulses, flow_rate_L_per_min, s_total_liters_measured);
+                     current_interval_pulses, flow_rate_L_per_min, total_liters);
         } else {
             ESP_LOGD(TAG, "[REALE] Impulsi: %" PRIu32 ", Flusso: %.2f L/min, Totale: %.2f L",
-                     current_interval_pulses, flow_rate_L_per_min, s_total_liters_measured);
+                     current_interval_pulses, flow_rate_L_per_min, total_liters);
         }
     }
 }
@@ -259,12 +265,13 @@ void flow_sensor_deinit(void) {
 // (quella con i parametri passati all'init).
 // Assicurati che siano presenti nel tuo file.
 
+// Returns NAN when the module is not initialized or the mutex times out, so the caller can
+// tell "no data" from a real 0 L/min (the Zigbee side maps NAN to the ZCL invalid value).
 float flow_sensor_get_flow_rate_L_per_min(void) {
     if (!s_is_initialized || s_data_mutex == NULL) {
-        ESP_LOGW(TAG, "Modulo non initializzato, restituisco 0.0 L/min.");
-        return 0.0f;
+        return NAN;
     }
-    float rate = 0.0f;
+    float rate = NAN;
     if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
         rate = s_current_flow_rate_L_min;
         xSemaphoreGive(s_data_mutex);

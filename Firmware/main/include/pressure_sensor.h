@@ -49,6 +49,10 @@ esp_err_t pressure_sensor_init_and_start(
     bool simulate_data
 );
 
+/**
+ * Last pressure in bar, or NAN when no valid sample is available (module not initialized,
+ * first sample not taken yet, sensor voltage outside its span = faulty/unplugged sensor).
+ */
 float pressure_sensor_get_pressure_bar(void);
 void pressure_sensor_deinit(void);
 

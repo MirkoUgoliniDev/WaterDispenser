@@ -7,34 +7,35 @@ ESP-IDF firmware for a **Zigbee-controlled water dispenser**. The board (ESP32-C
 
 ## How it works
 
-1. **Boot**: initializes NVS and the reset button. If the button (GPIO14) is held at power-on, the Zigbee NVRAM is erased and the board restarts (factory reset).
-2. **Valve safety**: configures the DRV8833 drivers and sends a **close** pulse to all 5 valves. If one close pulse fails, the boot stops.
-3. **Sensors**: starts the flow, pressure and battery modules, each with its own FreeRTOS task.
-4. **Zigbee**: creates the endpoints, joins the network (network steering on channel 11, retried on failure) and configures attribute reporting.
-5. **Runtime**: an On/Off command on a valve endpoint opens (ON) or closes (OFF) that valve with a 50 ms pulse. Every 10 s the pressure, flow and battery attributes are updated.
+1. **Valve safety first**: configures the DRV8833 drivers (nSLEEP low before any input is driven) and sends a **close** pulse to all 5 valves, before anything that could block or restart the board. A failed pulse is logged and the remaining valves are still closed; the boot continues.
+2. **Boot**: initializes NVS (erased and re-initialized if full or from another version) and the reset button. Holding the button (GPIO14) for 3 s at power-on requests a factory reset: the Zigbee NVRAM is erased when the stack starts, no restart is needed.
+3. **Sensors**: starts the flow, pressure and battery modules. Pressure and battery share the ADC1 unit; each takes its first reading immediately.
+4. **Zigbee**: creates the endpoints, runs BDB initialization (restores the saved network) and network steering on all channels 11–26 if the device is new. Failed attempts are retried with a back-off from 1 s to 60 s. A "leave without rejoin" from the coordinator erases the network and restarts the device so it can be paired again.
+5. **Runtime**: an On/Off command on a valve endpoint opens (ON) or closes (OFF) that valve with a 50 ms pulse; if the pulse fails the attribute is set back to the real valve position. Once on a network, a Zigbee scheduler alarm refreshes the pressure, flow and battery attributes every 10 s.
 
 ### Boot sequence
 
 ```mermaid
 flowchart TD
-    A(["Power on"]) --> B["nvs_flash_init<br/>reset button init"]
-    B --> C{"Button on GPIO14<br/>held?"}
-    C -- "yes" --> R["Erase Zigbee NVRAM"] --> RS(["Restart"])
-    C -- "no" --> D["Zigbee platform config"]
-    D --> E["Init DRV8833 GPIOs<br/>drivers in sleep"]
+    A(["Power on"]) --> E["Init DRV8833 GPIOs<br/>drivers in sleep"]
     E --> F["Close pulse<br/>valves 1 to 5"]
-    F --> G{"All valves<br/>closed?"}
-    G -- "no" --> H(["Boot halted<br/>ESP_ERROR_CHECK"])
-    G -- "yes" --> I["Start flow, pressure<br/>and battery modules"]
-    I --> J["Create Zigbee, battery<br/>and sensor report tasks"]
-    J --> K["Network steering<br/>channel 11"]
-    K --> L{"Joined?"}
-    L -- "no, retry" --> K
-    L -- "yes" --> M(["Configure reporting<br/>normal operation"])
+    F --> B["NVS init<br/>reset button init"]
+    B --> C{"Button on GPIO14<br/>held 3 s?"}
+    C -- "yes" --> R["Mark Zigbee NVRAM<br/>for erase"] --> D
+    C -- "no" --> D["Zigbee platform config"]
+    D --> I["Start flow, pressure<br/>and battery modules"]
+    I --> J["Create Zigbee task"]
+    J --> K["BDB initialization"]
+    K --> N{"Saved network?"}
+    N -- "yes" --> M
+    N -- "no" --> S["Network steering<br/>channels 11-26"]
+    S --> L{"Joined?"}
+    L -- "no, retry with back-off" --> S
+    L -- "yes" --> M(["Configure reporting<br/>start attribute refresh"])
 
     classDef danger fill:#ffebe9,stroke:#cf222e,color:#82071e
     classDef ok fill:#dafbe1,stroke:#1a7f37,color:#044f1e
-    class H,R danger
+    class R danger
     class M ok
 ```
 
@@ -58,9 +59,8 @@ flowchart LR
         BD[("Battery V and %")]
     end
 
-    subgraph REPORT["Report tasks"]
-        SR["sensor_report_task<br/>every 10 s"]
-        BR["battery_update_task<br/>every 10 s"]
+    subgraph REPORT["Zigbee scheduler alarm"]
+        SR["sensor_update_alarm_cb<br/>every 10 s"]
     end
 
     ZB["esp_zb_task<br/>Zigbee stack"]
@@ -70,9 +70,8 @@ flowchart LR
     BT -- "adc_reader callback" --> BD
     FD --> SR
     PD --> SR
-    BD --> BR
-    SR -- "set attribute EP 7, 8" --> ZB
-    BR -- "set attribute EP 1" --> ZB
+    BD --> SR
+    SR -- "set attribute EP 1, 7, 8" --> ZB
     ZB -- "On/Off command" --> VH["bistable_valve_handler<br/>50 ms pulse"]
 ```
 
@@ -82,10 +81,10 @@ flowchart LR
 | -------- | -------- | -------- |
 | 1 | General | Basic, Power Configuration (battery 0–200) |
 | 2–6 | Valves 1–5 | On/Off (server) |
-| 7 | Pressure | Pressure Measurement (value = bar x 100, see known issues) |
-| 8 | Flow | Flow Measurement (value = L/min x 100, see known issues) |
+| 7 | Pressure | Pressure Measurement (ZCL standard: 10 x kPa, 1 bar = 1000; 0x8000 = no valid reading / sensor fault) |
+| 8 | Flow | Flow Measurement (ZCL standard: 10 x m³/h, 1 L/min = 0.6; resolution 0.1 m³/h) |
 
-Reporting to the coordinator (0x0000, endpoint 1): minimum 30 s, maximum 600 s. The channel is set by `ESP_ZB_PRIMARY_CHANNEL_MASK` in `config.h`.
+Reporting to the coordinator (0x0000, endpoint 1): minimum 30 s, maximum 600 s. Battery is 0–200 (0.5 % steps), 0xFF until the first reading. The channel mask is set by `ESP_ZB_PRIMARY_CHANNEL_MASK` in `config.h` (all channels by default).
 
 ## Hardware and pins (ESP32-C6)
 
@@ -134,18 +133,14 @@ idf.py -p <PORT> flash monitor    # Ctrl-] to exit
 
 ## Known issues
 
-- **Shared ADC unit**: `adc_reader` creates a new ADC1 oneshot unit for every sensor. With real hardware the second sensor (battery) fails to initialize because ADC1 is already in use; simulation mode hides the problem.
-- **Zigbee start-up**: on `SKIP_STARTUP` the code starts network steering directly instead of `ESP_ZB_BDB_MODE_INITIALIZATION`, and does not handle `DEVICE_FIRST_START` / `DEVICE_REBOOT`, so a rejoin after reboot may not restore the saved network correctly.
-- **Zigbee thread safety**: `sensor_report_task` and `battery_update_task` call `esp_zb_zcl_set_attribute_val` without `esp_zb_lock_acquire()` / `esp_zb_lock_release()`, and start before the stack is ready.
-- **Steering retry**: on failure the join is retried immediately, with no delay (an `esp_zb_scheduler_alarm` with a delay is better).
-- **Basic cluster**: for the `SW Build ID` the code writes the length into `DateCode[0]` instead of `BuildID[0]`, so both Date Code and Build ID are wrong. Version numbers and date code are placeholder values.
-- **ZCL scales**: the standard is Pressure MeasuredValue = 10 x kPa (1 bar = 1000) and Flow MeasuredValue = 10 x m³/h; the firmware sends bar x 100 and L/min x 100, so standard coordinators show wrong values.
-- **Valve command errors**: if a valve pulse fails, the On/Off command still reports success.
-- **DRV8833 wake-up**: with `CONFIG_FREERTOS_HZ=100`, `pdMS_TO_TICKS(2)` is 0, so the driver wake-up delay is skipped.
-- **Pins**: GPIO4, 5, 9 and 15 are ESP32-C6 strapping pins; check that the DRV8833 levels do not change the boot mode.
+- **Valve pulses run in the Zigbee task**: each On/Off command blocks the stack for about 60 ms. Fine for single commands; move pulses to a dedicated task if sequences are added.
+- **Flow resolution**: the standard Flow Measurement cluster has a resolution of 0.1 m³/h (about 1.7 L/min). A finer value would need a manufacturer-specific attribute.
+- **Basic cluster**: version numbers and date code are placeholder values. The Identify cluster is not implemented.
+- **Pins**: GPIO4, 5, 9 and 15 are ESP32-C6 strapping/JTAG pins. nSLEEP (GPIO4) has no external pull-down and valve 2 IN2 shares GPIO9 with the BOOT button: check the DRV8833 levels during reset (PCB revision candidate).
 - Valve state is not saved: at every restart the valves are closed and the On/Off attributes start from OFF.
-- The factory reset button is read only at power-on; `gpio_handler_init_all()` is unused. nFAULT (GPIO23) is not read yet.
-- The device declares itself battery powered but is an always-on End Device (no sleep): consider power consumption or a Sleepy End Device configuration.
+- nFAULT (GPIO23) is not read yet. The factory reset button is read only at power-on.
+- The device declares itself battery powered but is an always-on End Device (no sleep): see the low-power notes before running on battery.
+- The `*_deinit()` functions are not used yet and still stop tasks with `vTaskDelete()`; they will be reworked in the RAII refactoring.
 
 ## Claude Code configuration
 

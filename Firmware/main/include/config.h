@@ -1,8 +1,11 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-/* Zigbee Channel */
-#define ESP_ZB_PRIMARY_CHANNEL_MASK     (1l << 11)
+/* Zigbee channels */
+// Scan all 2.4 GHz channels (11-26) when joining. A single fixed channel (formerly 11 only)
+// prevents joining a coordinator that runs on any other channel (ZHA often uses 15/20/25).
+// To pin a channel for testing use e.g. (1l << 11).
+#define ESP_ZB_PRIMARY_CHANNEL_MASK     ESP_ZB_TRANSCEIVER_ALL_CHANNELS_MASK
 
 
 /* Zigbee configuration */

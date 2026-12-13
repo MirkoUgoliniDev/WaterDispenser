@@ -1,6 +1,9 @@
 #include "gpio_button_handler.h" // Questo dovrebbe includere main.h se hai seguito i consigli
 #include "config.h"
 #include "esp_log.h"
+#include <inttypes.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 // #include "esp_check.h" // Includi se usi ESP_RETURN_ON_FALSE o simili
 
 // Non ridefinire gli endpoint qui se sono in main.h (incluso tramite gpio_handler.h)
@@ -63,4 +66,24 @@ bool gpio_handler_is_factory_reset_active(void) {
     }
     ESP_LOGW(TAG_GPIO_HANDLER, "Pin RESET_GPIO (%d) non è valido, impossibile controllare factory reset.", RESET_GPIO);
     return false;
+}
+
+
+bool gpio_handler_factory_reset_held(uint32_t hold_ms) {
+    // Sample period: short enough to react quickly, long enough to ride over contact bounce
+    // (one LOW sample is never enough, the level must stay LOW for the whole window).
+    const uint32_t sample_ms = 20;
+
+    if (!gpio_handler_is_factory_reset_active()) {
+        return false;
+    }
+    ESP_LOGI(TAG_GPIO_HANDLER, "Pulsante reset premuto: tenere premuto per %" PRIu32 " ms per il factory reset", hold_ms);
+    for (uint32_t elapsed = 0; elapsed < hold_ms; elapsed += sample_ms) {
+        vTaskDelay(pdMS_TO_TICKS(sample_ms));
+        if (!gpio_handler_is_factory_reset_active()) {
+            ESP_LOGI(TAG_GPIO_HANDLER, "Pulsante rilasciato prima del tempo: factory reset annullato");
+            return false;
+        }
+    }
+    return true;
 }

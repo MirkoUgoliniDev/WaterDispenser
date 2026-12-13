@@ -4,6 +4,7 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h" 
+#include <math.h>
 
 static const char *TAG = "battery_sensor";
 
@@ -16,12 +17,25 @@ static int s_max_battery_mv; // Tensione REALE della batteria per 100%
 // Valori calcolati e protetti da mutex
 static float s_current_battery_voltage_V = 0.0f;
 static uint8_t s_current_battery_percentage = 0; // 0-100%
+static bool s_has_valid_reading = false;      // false until the first real/simulated sample
 static SemaphoreHandle_t s_data_mutex = NULL;
 static bool s_is_initialized = false;
 
 // Callback chiamata da adc_reader quando un nuovo valore in mV (dal pin ADC) è disponibile
+// Runs in the adc_reader task. It does not test s_is_initialized: the reader task takes its
+// first sample immediately, before battery_sensor_init_and_start() has returned. The mutex is
+// created before the reader starts and deleted only after the reader has been stopped.
 static void battery_adc_value_updated_cb(adc_reader_handle_t reader_handle, int voltage_at_adc_pin_mv, void *context) {
-    if (!s_is_initialized || s_data_mutex == NULL) return;
+    if (s_data_mutex == NULL) return;
+
+    if (voltage_at_adc_pin_mv == ADC_READER_VOLTAGE_INVALID) {
+        // The reader keeps failing: drop the last value so the getters report "unknown".
+        if (xSemaphoreTake(s_data_mutex, portMAX_DELAY) == pdTRUE) {
+            s_has_valid_reading = false;
+            xSemaphoreGive(s_data_mutex);
+        }
+        return;
+    }
 
     // context qui potrebbe essere usato se avessimo più istanze di battery_sensor,
     // ma per una singola istanza globale come questa, possiamo accedere direttamente alle statiche.
@@ -49,13 +63,15 @@ static void battery_adc_value_updated_cb(adc_reader_handle_t reader_handle, int 
     if (xSemaphoreTake(s_data_mutex, portMAX_DELAY) == pdTRUE) {
         s_current_battery_voltage_V = battery_voltage_actual_V;
         s_current_battery_percentage = battery_percent_actual;
+        s_has_valid_reading = true;
         xSemaphoreGive(s_data_mutex);
     }
 
+    // Log the local copies: the shared values must not be read outside the mutex.
     ESP_LOGI(TAG, "Valore ADC (pin): %d mV -> Vbat: %.2f V, Percentuale: %d%%",
              voltage_at_adc_pin_mv,
-             s_current_battery_voltage_V,
-             s_current_battery_percentage);
+             battery_voltage_actual_V,
+             battery_percent_actual);
 }
 
 esp_err_t battery_sensor_init_and_start(
@@ -86,6 +102,7 @@ esp_err_t battery_sensor_init_and_start(
     s_min_battery_mv = min_battery_voltage_mv;
     s_max_battery_mv = max_battery_voltage_mv;
 
+    s_has_valid_reading = false;
     s_data_mutex = xSemaphoreCreateMutex();
     if (s_data_mutex == NULL) {
         ESP_LOGE(TAG, "Impossibile creare mutex batteria.");
@@ -120,15 +137,8 @@ esp_err_t battery_sensor_init_and_start(
         return ret;
     }
 
-    // Valori iniziali sicuri
-    s_current_battery_voltage_V = (float)s_min_battery_mv / 1000.0f;
-    s_current_battery_percentage = 0;
-    // Chiama la callback una volta per inizializzare con valori simulati se in simulazione, o valori min se reale
-    if (simulate_data) {
-         battery_adc_value_updated_cb(s_adc_reader, sim_adc_mv_min, NULL);
-    } else {
-         battery_adc_value_updated_cb(s_adc_reader, sim_adc_mv_min, NULL); // Inizializza con il minimo
-    }
+    // No fake initial value: until the first sample arrives the getters report "unknown"
+    // (NAN / 0xFF), so the coordinator never sees a spurious 0 % battery at boot.
 
 
     s_is_initialized = true;
@@ -137,30 +147,31 @@ esp_err_t battery_sensor_init_and_start(
 }
 
 float battery_sensor_get_voltage_V(void) {
-    if (!s_is_initialized || s_data_mutex == NULL) return 0.0f;
-    float voltage = 0.0f;
+    if (!s_is_initialized || s_data_mutex == NULL) return NAN;
+    float voltage = NAN;
     if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
-        voltage = s_current_battery_voltage_V;
+        if (s_has_valid_reading) voltage = s_current_battery_voltage_V;
         xSemaphoreGive(s_data_mutex);
     } else { ESP_LOGW(TAG, "Timeout mutex get_voltage_V"); }
     return voltage;
 }
 
 uint8_t battery_sensor_get_percentage(void) {
-    if (!s_is_initialized || s_data_mutex == NULL) return 0;
-    uint8_t percentage = 0;
+    if (!s_is_initialized || s_data_mutex == NULL) return BATTERY_PERCENTAGE_UNKNOWN;
+    uint8_t percentage = BATTERY_PERCENTAGE_UNKNOWN;
     if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
-        percentage = s_current_battery_percentage;
+        if (s_has_valid_reading) percentage = s_current_battery_percentage;
         xSemaphoreGive(s_data_mutex);
     } else { ESP_LOGW(TAG, "Timeout mutex get_percentage"); }
     return percentage;
 }
 
 uint8_t battery_sensor_get_zigbee_percentage(void) {
-    if (!s_is_initialized || s_data_mutex == NULL) return 0;
-    uint8_t zigbee_percent = 0;
+    if (!s_is_initialized || s_data_mutex == NULL) return BATTERY_PERCENTAGE_UNKNOWN;
+    uint8_t zigbee_percent = BATTERY_PERCENTAGE_UNKNOWN;
     if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
-        zigbee_percent = s_current_battery_percentage * 2;
+        // ZCL BatteryPercentageRemaining uses 0.5 % steps: 0..200.
+        if (s_has_valid_reading) zigbee_percent = s_current_battery_percentage * 2;
         xSemaphoreGive(s_data_mutex);
     } else { ESP_LOGW(TAG, "Timeout mutex get_zigbee_percentage"); }
     return zigbee_percent;
@@ -177,6 +188,7 @@ void battery_sensor_deinit(void) {
         vSemaphoreDelete(s_data_mutex);
         s_data_mutex = NULL;
     }
+    s_has_valid_reading = false;
     s_is_initialized = false;
     ESP_LOGI(TAG, "Modulo batteria de-inizializzato.");
 }

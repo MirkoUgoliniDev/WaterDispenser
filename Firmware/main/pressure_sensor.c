@@ -4,6 +4,12 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
+#include <math.h>
+
+// A healthy sensor never leaves its output span by more than this. Readings further out mean
+// an open wire, a short or a missing sensor, and are reported as "invalid" instead of being
+// clamped to a plausible-looking 0 bar / full-scale value.
+#define PRESSURE_FAULT_MARGIN_MV 200
 
 static const char *TAG = "pressure_sensor";
 
@@ -16,12 +22,27 @@ static float s_pressure_max_bar;
 
 // Valore calcolato e protetto da mutex
 static float s_current_pressure_bar = 0.0f;
+static bool s_has_valid_reading = false;      // false until a sample inside the sensor span arrives
 static SemaphoreHandle_t s_data_mutex = NULL;
 static bool s_is_initialized = false;
 
 // Callback chiamata da adc_reader quando un nuovo valore in mV (dal pin ADC) è disponibile
+// Runs in the adc_reader task. Like the battery module it does not test s_is_initialized,
+// because the first sample is taken before pressure_sensor_init_and_start() returns.
 static void pressure_adc_value_updated_cb(adc_reader_handle_t reader_handle, int voltage_at_adc_pin_mv, void *context) {
-    if (!s_is_initialized || s_data_mutex == NULL) return;
+    if (s_data_mutex == NULL) return;
+
+    // Also catches ADC_READER_VOLTAGE_INVALID (repeated ADC read failures).
+    if (voltage_at_adc_pin_mv < s_voltage_mv_at_adc_min - PRESSURE_FAULT_MARGIN_MV ||
+        voltage_at_adc_pin_mv > s_voltage_mv_at_adc_max + PRESSURE_FAULT_MARGIN_MV) {
+        if (xSemaphoreTake(s_data_mutex, portMAX_DELAY) == pdTRUE) {
+            s_has_valid_reading = false;
+            xSemaphoreGive(s_data_mutex);
+        }
+        ESP_LOGE(TAG, "Tensione sensore fuori range (%d mV, atteso %d..%d mV): sensore guasto o scollegato",
+                 voltage_at_adc_pin_mv, s_voltage_mv_at_adc_min, s_voltage_mv_at_adc_max);
+        return;
+    }
 
     float calculated_pressure_bar = s_pressure_min_bar; // Default
 
@@ -41,12 +62,14 @@ static void pressure_adc_value_updated_cb(adc_reader_handle_t reader_handle, int
 
     if (xSemaphoreTake(s_data_mutex, portMAX_DELAY) == pdTRUE) {
         s_current_pressure_bar = calculated_pressure_bar;
+        s_has_valid_reading = true;
         xSemaphoreGive(s_data_mutex);
     }
 
+    // Log the local copy: the shared value must not be read outside the mutex.
     ESP_LOGI(TAG, "Valore ADC (pin): %d mV -> Pressione: %.2f bar",
              voltage_at_adc_pin_mv,
-             s_current_pressure_bar);
+             calculated_pressure_bar);
 }
 
 esp_err_t pressure_sensor_init_and_start(
@@ -79,6 +102,7 @@ esp_err_t pressure_sensor_init_and_start(
     s_pressure_min_bar = pressure_min_bar;
     s_pressure_max_bar = pressure_max_bar;
 
+    s_has_valid_reading = false;
     s_data_mutex = xSemaphoreCreateMutex();
     if (s_data_mutex == NULL) {
         ESP_LOGE(TAG, "Impossibile creare mutex pressione.");
@@ -108,14 +132,7 @@ esp_err_t pressure_sensor_init_and_start(
         return ret;
     }
     
-    // Valori iniziali
-    s_current_pressure_bar = s_pressure_min_bar;
-    // Chiama la callback una volta per inizializzare con valori simulati se in simulazione, o valori min se reale
-    if (simulate_data) {
-        pressure_adc_value_updated_cb(s_adc_reader, s_voltage_mv_at_adc_min, NULL);
-    } else {
-        pressure_adc_value_updated_cb(s_adc_reader, s_voltage_mv_at_adc_min, NULL); // Inizializza con il minimo
-    }
+    // No fake initial value: the getter reports NAN until the first sample arrives.
 
     s_is_initialized = true;
     ESP_LOGI(TAG, "Modulo sensore pressione inizializzato (Simulato: %s).", simulate_data ? "SI" : "NO");
@@ -123,10 +140,10 @@ esp_err_t pressure_sensor_init_and_start(
 }
 
 float pressure_sensor_get_pressure_bar(void) {
-    if (!s_is_initialized || s_data_mutex == NULL) return 0.0f;
-    float pressure = 0.0f;
+    if (!s_is_initialized || s_data_mutex == NULL) return NAN;
+    float pressure = NAN;
     if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
-        pressure = s_current_pressure_bar;
+        if (s_has_valid_reading) pressure = s_current_pressure_bar;
         xSemaphoreGive(s_data_mutex);
     } else { ESP_LOGW(TAG, "Timeout mutex get_pressure_bar"); }
     return pressure;
@@ -143,6 +160,7 @@ void pressure_sensor_deinit(void) {
         vSemaphoreDelete(s_data_mutex);
         s_data_mutex = NULL;
     }
+    s_has_valid_reading = false;
     s_is_initialized = false;
     ESP_LOGI(TAG, "Modulo pressione de-inizializzato.");
 }

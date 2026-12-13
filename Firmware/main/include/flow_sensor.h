@@ -47,6 +47,7 @@ esp_err_t flow_sensor_init_and_start(
 );
 
 // ... (il resto delle dichiarazioni delle funzioni rimane invariato) ...
+/** Current flow in L/min, or NAN when no data is available (module not initialized, mutex timeout). */
 float flow_sensor_get_flow_rate_L_per_min(void);
 float flow_sensor_get_total_liters_measured(void);
 void flow_sensor_reset_total_liters(void);

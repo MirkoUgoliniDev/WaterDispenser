@@ -8,6 +8,7 @@
 // Inclusione di header di sistema/libreria necessari
 #include "esp_err.h"             // Definisce il tipo 'esp_err_t' per i codici di errore standard di ESP-IDF.
 #include <stdbool.h>            // Definisce il tipo 'bool' e i valori 'true'/'false'.
+#include <stdint.h>
 #include "esp_adc/adc_oneshot.h" // Include le definizioni per la modalità di lettura ADC "oneshot" (lettura singola su richiesta),
                                  // come 'adc_unit_t', 'adc_channel_t', 'adc_atten_t', 'adc_bitwidth_t'.
 #include "esp_adc/adc_cali.h"    // Include le definizioni per le API di calibrazione dell'ADC, come 'adc_cali_handle_t'.
@@ -23,6 +24,13 @@
 typedef struct adc_reader_instance_s* adc_reader_handle_t;
 
 /**
+ * Passed to the callback as voltage_mv when the ADC has failed ADC_READER_MAX_CONSECUTIVE_ERRORS
+ * reads in a row, so the sensor module can drop its last value instead of keeping a stale one.
+ */
+#define ADC_READER_VOLTAGE_INVALID          (INT32_MIN)
+#define ADC_READER_MAX_CONSECUTIVE_ERRORS   (3)
+
+/**
  * @brief Definizione del tipo per una funzione di callback.
  * Questa funzione verrà chiamata dal modulo adc_reader per notificare un nuovo valore letto.
  *
@@ -32,6 +40,9 @@ typedef struct adc_reader_instance_s* adc_reader_handle_t;
  * (come un puntatore all'istanza del sensore specifico che ha registrato questa callback)
  * alla funzione di callback quando viene invocata.
  */
+// Note: the first call happens from the reader task right after it starts, possibly before
+// adc_reader_init() has returned and written *out_handle. Callbacks must not rely on their own
+// copy of the handle being set yet.
 typedef void (*adc_reader_value_callback_t)(adc_reader_handle_t reader_handle, int voltage_mv, void *context);
 
 /**
