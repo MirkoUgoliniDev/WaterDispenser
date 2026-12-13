@@ -9075,7 +9075,7 @@
     (lib_id "Connector_Generic:Conn_01x04")
     (at 520 160 0)
     (unit 1)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid 4d66bb9d-73b9-4e12-9634-bc97d9828b75)
@@ -9085,13 +9085,13 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "UART"
+    (property "Value" "UART TP"
       (at 520 165 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+    (property "Footprint" "WaterDispenser:TestPads_1x04_P2.54mm"
       (at 520 160 0)
       (effects
         (font

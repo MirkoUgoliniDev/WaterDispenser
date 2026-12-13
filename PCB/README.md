@@ -10,6 +10,7 @@ KiCad project of the controller board. It was generated from `Firmware/main/incl
 | `WaterDispenser.kicad_sym` + `sym-lib-table` | Local ESP32-C6-MINI-1 symbol |
 | `WaterDispenser.dsn` | Specctra export, for autorouting with Freerouting |
 | `3dmodels/` | Local 3D models not shipped with the KiCad 10 library, referenced as `${KIPRJMOD}/3dmodels/...` |
+| `WaterDispenser.pretty` + `fp-lib-table` | Local footprints (UART test pads) |
 
 The board file is saved in KiCad 10 format; the schematic is still in KiCad 7 format and is converted on the first save.
 
@@ -24,7 +25,8 @@ The board file is saved in KiCad 10 format; the schematic is still in KiCad 7 fo
 - **Valve supply (VM)**: through solder jumper JP1. By default (1-2) VM = VSYS; cutting 1-2 and closing 2-3 uses connector **J3 VM_EXT** (JST XH), at most 10.8 V (DRV8833 limit).
 - **Flow meter** (J9, JST XH 3 pins: VSYS, SIG, GND): 10k pull-up to 3.3 V, 1k series and 1 nF to IO3.
 - **Pressure sensor** (J10, JST XH 3 pins: VSYS, SIG, GND): to IO1 with R14 = 0R and R15 not fitted. For a 0.5–4.5 V sensor fit a divider on R14/R15.
-- **Factory reset button** (SW3, CK KMR2) on IO14, UART header (J11), 4 M3 holes.
+- **Factory reset button** (SW3, CK KMR2) on IO14, 4 M3 holes.
+- **UART** (J11): four 1.5 mm test pads at 2.54 mm pitch (3V3, TX, RX, GND), no component to fit. Flashing and logs normally go through the native USB; the pads are an emergency access with probes or a pogo-pin jig. Footprint in the local library `WaterDispenser.pretty`.
 
 ## Connectors
 
@@ -54,7 +56,7 @@ Every footprint points to a STEP model, so the 3D viewer and the STEP export sho
 - standard parts use `${KICAD10_3DMODEL_DIR}/<lib>.3dshapes/<name>.step` from the KiCad 10 library (the old KiCad 6/7 `.wrl` paths no longer resolve);
 - **U1** (ESP32-C6-MINI-1) uses `3dmodels/ESP32-C6-MINI-1.step`, taken from the Espressif KiCad library (espressif/kicad-libraries), with offset (-6.55, -5.6, 0.5) mm to match the KiCad `RF_Module:ESP32-C6-MINI-1` footprint origin;
 - **U4–U6** (DRV8833, HTSSOP-16) use the generic `HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm.step`: the mask variant only changes the pads, not the package body. Their thermal vias are 0.3 mm (the library footprint uses 0.2 mm, below the board minimum);
-- **J1** (USB-C HRO TYPE-C-31-M-12) points to the official KiCad model, which is missing from the local KiCad 10 installation: install the full 3D library, or copy the STEP into `3dmodels/`, to see it;
+- **J1** (USB-C HRO TYPE-C-31-M-12): the official KiCad library has no STEP for this part, so J1 uses the GCT USB4105 16P model, which has the same pegs, shell tabs and origin (within 0.03 mm);
 - JP1 (solder jumper) and H1–H4 (mounting holes) need no model.
 
 Export the board model and a render with `kicad-cli` (KiCad 10):

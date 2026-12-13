@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "WaterDispenser")(type "KiCad")(uri "${KIPRJMOD}/WaterDispenser.pretty")(options "")(descr "Local WaterDispenser footprints"))
+)

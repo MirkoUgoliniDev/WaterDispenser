@@ -1,0 +1,110 @@
+(footprint "TestPads_1x04_P2.54mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "4 round SMD test pads, 1.5 mm, 2.54 mm pitch, no paste: UART access with probes or a 2.54 mm pogo-pin jig")
+	(tags "test pad uart pogo")
+	(property "Reference" "REF**"
+		(at -2.0 0 90)
+		(layer "F.SilkS")
+		(uuid "70d484aa-8657-4dc0-9f53-15ecbef8cc48")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "TestPads_1x04_P2.54mm"
+		(at 3.81 -1.7 0)
+		(layer "F.Fab")
+		(uuid "6eda4ce8-3960-4e54-925b-c5ddaf8da8b1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -1.25 -1.25)
+		(end 8.87 2.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "38f0bc5d-6f50-4c33-9ac1-23dff59b42f5")
+	)
+	(pad "1" smd circle
+		(at 0.00 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "53a001b6-cf40-4949-88ef-38b203a18c7e")
+	)
+	(fp_text user "3V3"
+		(at 0.00 1.6 0)
+		(layer "F.SilkS")
+		(uuid "862d8d9b-1c34-4afb-abe7-549b3adf39fa")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "2" smd circle
+		(at 2.54 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "d3e0500e-cad7-4a57-887c-98d9ba311e49")
+	)
+	(fp_text user "TX"
+		(at 2.54 1.6 0)
+		(layer "F.SilkS")
+		(uuid "6b7877fc-c257-48f8-b32d-6d29bedc39c0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "3" smd circle
+		(at 5.08 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "494b91fd-ce64-4b39-96d1-4d4f99ef150b")
+	)
+	(fp_text user "RX"
+		(at 5.08 1.6 0)
+		(layer "F.SilkS")
+		(uuid "f7c01cdc-e6db-4405-8dc1-87bc180fd64a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "4" smd circle
+		(at 7.62 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "1a43a678-bc97-4da0-bf21-63c424a274e1")
+	)
+	(fp_text user "GND"
+		(at 7.62 1.6 0)
+		(layer "F.SilkS")
+		(uuid "1caa0f4a-a755-43a3-8d33-0e4840b09b21")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+)
