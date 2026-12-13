@@ -18,6 +18,8 @@ WaterDispenser/
 ├── PCB/               # progetto KiCad 10
 │   ├── CLAUDE.md      # regole PCB (hardware, sbroglio con Freerouting, verifiche)
 │   └── .claude/       # agents, rules, skills del PCB
+├── Case/              # case stagno stampabile 3D (FreeCAD, parametrico)
+│   └── CLAUDE.md      # regole del case
 └── scripts/           # script copiati da un altro progetto, non ancora adattati
 ```
 
