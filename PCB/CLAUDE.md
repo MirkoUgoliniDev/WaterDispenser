@@ -19,14 +19,14 @@ Regole per il progetto KiCad del WaterDispenser. Valgono insieme al `CLAUDE.md` 
 
 - File generati da `tools/jlcpcb_export.py` (Python di KiCad, da `PCB/`) in `production/`: Gerber + drill zippati, BOM e CPL nel formato JLCPCB.
 - I codici LCSC stanno nella tabella `LCSC` dello script, per valore e footprint: un nuovo componente va aggiunto lì, verificando il codice sul catalogo.
-- I connettori (J*) li salda l'utente: restano fuori da BOM e CPL, insieme a test pad, fori, JP1 e componenti DNP.
+- I connettori (J*) li salda l'utente, tranne l'USB-C J1 che monta JLCPCB: restano fuori da BOM e CPL, insieme a test pad, fori, JP1 e componenti DNP.
 - Le rotazioni del CPL vanno controllate nell'anteprima di JLCPCB prima dell'ordine.
 - Regole della scheda entro le capacità standard JLCPCB a 2 strati: tracce >= 0.2 mm, clearance 0.15 mm, via 0.6/0.3 mm, rame a 0.5 mm dal bordo.
 
 ## Regole
 
 Regole complete in [`.claude/rules/kicad-pcb.md`](.claude/rules/kicad-pcb.md). In sintesi:
-- classi di net nel `.kicad_pro`: Default 0.2 mm, **Power** 0.5 mm (alimentazioni, GND, uscite valvole); ogni nuova net di potenza va aggiunta ai pattern di Power;
+- classi di net nel `.kicad_pro`: Default 0.2 mm, **Power** 0.4 mm (alimentazioni, GND, uscite valvole); ogni nuova net di potenza va aggiunta ai pattern di Power;
 - rame ad almeno 0.5 mm dal bordo; serigrafia dei passivi su F.Fab;
 - dopo ogni modifica: DRC con `--schematic-parity`, render 3D e controllo che non ci siano errori di parità o courtyard;
 - i modelli 3D non presenti nella libreria KiCad vanno in `3dmodels/` con percorso `${KIPRJMOD}/3dmodels/...`;

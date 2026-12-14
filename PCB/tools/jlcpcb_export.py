@@ -8,7 +8,7 @@ Output in production/:
     WaterDispenser_BOM_JLCPCB.csv
     WaterDispenser_CPL_JLCPCB.csv
 
-Connectors are hand-soldered by the user, so J* parts are left out of BOM and CPL,
+Connectors are hand-soldered by the user, so J* parts (except the USB-C J1) are left out of BOM and CPL,
 together with test pads, mounting holes, the solder jumper and DNP parts.
 """
 import csv, os, subprocess, sys, tempfile, zipfile
@@ -51,7 +51,11 @@ LCSC = {
     ("DRV8833PWP", "HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias"): "C50506",
     ("USBLC6-2SC6", "SOT-23-6"): "C2827654",
     ("MT3608", "SOT-23-6"): "C84817",
+    ("USB-C", "USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",  # HRO TYPE-C-31-M-12
 }
+
+# Connectors assembled by JLCPCB; every other J* is hand-soldered by the user.
+ASSEMBLED_CONNECTORS = {"J1"}  # USB-C: fine-pitch SMD, hard to solder by hand
 
 # Rotation offsets between KiCad footprints and JLCPCB reels (footprint name prefix -> degrees).
 # Check every part in the JLCPCB placement preview before ordering.
@@ -60,6 +64,8 @@ ROT = {"SOT-23": 180, "HTSSOP-": 270, "CP_Elec_": 180}
 
 def excluded(fp):
     ref = fp.GetReference()
+    if ref in ASSEMBLED_CONNECTORS:
+        return False
     return (ref.startswith(("J", "H", "JP")) or fp.IsDNP() or fp.IsExcludedFromBOM()
             or fp.IsExcludedFromPosFiles())
 
