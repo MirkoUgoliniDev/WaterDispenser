@@ -96,7 +96,7 @@ Reporting to the coordinator (0x0000, endpoint 1): minimum 30 s, maximum 600 s. 
 | Battery (ADC1_CH2, 1:2 divider, 3.0–4.2 V) | 2 |
 | Shared DRV8833 nSLEEP | 4 |
 | Valve 1 (DRV1 A) | 5 / 6 |
-| Valve 2 (DRV1 B) | 7 / 9 |
+| Valve 2 (DRV1 B) | 7 / 0 |
 | Valve 3 (DRV2 A) | 21 / 22 |
 | Valve 4 (DRV2 B) | 15 / 18 |
 | Valve 5 (DRV3 A) | 19 / 20 |
@@ -144,4 +144,4 @@ idf.py -p <PORT> flash monitor    # Ctrl-] to exit
 
 ## Claude Code configuration
 
-The `.claude/` folder (agents, skills, rules) is in the repository root: see the [main README](../README.md).
+This folder has its own `CLAUDE.md` and `.claude/` (rules, skills and agents for ESP-IDF, Zigbee, RAII in C and low power): see the [main README](../README.md).

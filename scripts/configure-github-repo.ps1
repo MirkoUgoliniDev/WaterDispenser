@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Check, and with -Apply enforce, the security settings of the WaterControl GitHub repository.
+Check, and with -Apply enforce, the security settings of the WaterDispenser GitHub repository.
 
 .DESCRIPTION
 Without parameters the script only READS the repository settings and prints,
@@ -36,7 +36,7 @@ with GitHub Pro): on a private free repository they are reported as
 
 With -MakePublic the script first checks that the history is safe to publish
 (no commit with a private e-mail, no manufacturer documents under
-Firmware/docs, no .env or Private/ files ever committed, LICENSE present,
+any docs/ folder, no .env, key or Private/ files ever committed, LICENSE present,
 local main equal to origin/main), then changes the visibility to public and
 applies the settings. The visibility is never changed without -MakePublic.
 
@@ -70,8 +70,8 @@ $Root = Split-Path $PSScriptRoot -Parent   # the script lives in scripts/, the r
 #: Branches protected against force push and deletion.
 $ProtectedBranches = @('main')
 #: Ruleset names: the script finds its own rulesets by these names.
-$BranchRulesetName = 'watercontrol-protect-branches'
-$TagRulesetName = 'watercontrol-protect-release-tags'
+$BranchRulesetName = 'waterdispenser-protect-branches'
+$TagRulesetName = 'waterdispenser-protect-release-tags'
 #: Release tags protected against move and deletion.
 $ReleaseTags = @('refs/tags/v*', 'refs/tags/fw-v*', 'refs/tags/pcb-v*')
 
@@ -350,7 +350,7 @@ function Show-Checks {
 # -- e-mail privacy (local clone) ------------------------------------------------------
 
 #: Marker written in the pre-push hook, so the script recognises its own hook.
-$HookMarker = '# watercontrol: block private e-mails'
+$HookMarker = '# waterdispenser: block private e-mails'
 
 function Get-NoReplyEmail {
     <# The GitHub no-reply address of the logged-in gh account. #>
@@ -439,7 +439,7 @@ function Test-ReadyToPublish {
                 Where-Object { $_ -and $_ -notmatch '@users\.noreply\.github\.com$' -and $_ -ne 'noreply@github.com' })
     if ($emails.Count -gt 0) { $problems += "commits with a private e-mail: $($emails -join ', ')" }
     $bad = @(& git -C $Root log origin/main --format= --name-only | Sort-Object -Unique |
-             Where-Object { $_ -match '^Firmware/docs/.*\.(pdf|txt|webp)$' -or $_ -match '(^|/)\.env$' -or $_ -match '(^|/)Private/' })
+             Where-Object { $_ -match '(^|/)docs/' -or $_ -match '(^|/)\.env$' -or $_ -match '\.(pem|key)$' -or $_ -match '(^|/)Private/' })
     if ($bad.Count -gt 0) { $problems += "files that must not be published are in the history: $($bad.Count), e.g. $($bad[0])" }
     if (-not (Test-Path (Join-Path $Root 'LICENSE'))) { $problems += 'LICENSE missing' }
     return $problems

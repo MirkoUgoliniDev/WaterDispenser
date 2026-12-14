@@ -6,7 +6,7 @@ KiCad project of the controller board. It was generated from `Firmware/main/incl
 | ---- | ------- |
 | `WaterDispenser.kicad_pro` | KiCad project, with the Default (0.2 mm) and Power (0.5 mm: supplies, GND and valve outputs) net classes |
 | `WaterDispenser.kicad_sch` | Schematic (one A2 sheet) |
-| `WaterDispenser.kicad_pcb` | 60 x 42 mm, 2-layer board with 3 mm rounded corners, all components on the top side, GND planes on both sides. **Not routed yet** |
+| `WaterDispenser.kicad_pcb` | 60 x 42 mm, 2-layer board with 3 mm rounded corners, all components on the top side, GND planes on both sides, fully routed with Freerouting 2.6.0 and stitched with GND vias |
 | `WaterDispenser.kicad_sym` + `sym-lib-table` | Local ESP32-C6-MINI-1 symbol |
 | `WaterDispenser.dsn` | Specctra export, for autorouting with Freerouting |
 | `3dmodels/` | Local 3D models not shipped with the KiCad 10 library, referenced as `${KIPRJMOD}/3dmodels/...` |
@@ -41,7 +41,7 @@ All external connections use **JST XH, 2.5 mm pitch, vertical** (B2B-XH-A / B3B-
 
 ## To do before manufacturing
 
-1. **Routing**: there are no tracks yet, only the ratsnest. Route by hand, or open `WaterDispenser.dsn` with Freerouting and import the `.ses` back (File → Import → Specctra Session). Then refill the zones (B key) and run DRC.
+1. **Routing**: done with Freerouting 2.6.0 (DRC: no electrical errors, silkscreen warnings only). To re-route, export `WaterDispenser.dsn`, run Freerouting, import the `.ses` back (File → Import → Specctra Session), refill the zones (B key) and run DRC. Production files for JLCPCB are generated in `production/` by `tools/jlcpcb_export.py`.
 2. **ESP32 footprint**: after opening in KiCad 10, run "Update footprint from library" on U1 (RF_Module:ESP32-C6-MINI-1).
 3. **Valve voltage**: check the voltage of your latching valves. Above 4.2 V use VM_EXT; above 10.8 V the DRV8833 is not enough.
 4. **Sensors**: they are supplied from VSYS (3.0–5 V). A pressure sensor or flow meter that needs a stable 5 V requires a dedicated boost converter.
