@@ -51,6 +51,24 @@ Most smart valves are mains powered, cloud bound or limited to a single outlet. 
   </tr>
 </table>
 
+## 💦 The water circuit
+
+Water enters through a **pressure sensor** and a **flow meter**, then a brass **manifold** splits it into five lines, each closed by its own **latching solenoid valve**.
+
+<p align="center">
+  <img src="assets/water_circuit.svg" alt="Water circuit: inlet, pressure sensor, flow meter, 1-to-5 manifold and five latching valves wired to the controller" width="100%">
+</p>
+
+## 🏠 In Home Assistant
+
+Once paired through Zigbee2MQTT or ZHA, the five valves become switches and the sensors become entities that you can put on any dashboard, schedule or automation.
+
+<p align="center">
+  <img src="assets/ha_dashboard.png" alt="Example Home Assistant irrigation dashboard with water monitoring, quick controls, zone schedules and valve status" width="100%">
+</p>
+
+<p align="center"><sub>Illustrative mock-up of an irrigation dashboard. Zones, schedules and values are example data, and the scheduling logic lives in Home Assistant, not in the firmware.</sub></p>
+
 ## 🧭 System overview
 
 ```mermaid
