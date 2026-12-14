@@ -18,5 +18,5 @@ gland 4 nut vs board: 0.000 mm3
 gland 5 nut vs board: 0.000 mm3
 gland 6 nut vs board: 0.000 mm3
 gland 7 nut vs board: 0.000 mm3
-free height above the tallest part: 16.90 mm (lid skirt not counted)
-free height above the board top: 23.90 mm (mated JST XH plugs need ~12)
+free height above the tallest part: 21.90 mm (lid skirt not counted)
+free height above the board top: 28.90 mm (mated JST XH plugs need ~12)

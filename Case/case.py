@@ -50,15 +50,15 @@ BOARD_HOLES = [(3.5, 4.0), (56.5, 4.0), (3.5, 38.5), (56.5, 38.5)]  # H1..H4
 # Inner cavity in board coordinates. Left: room for the JST PH battery plug.
 # Top: the ESP32-C6 antenna overhangs the board by 5.2 mm, plus clearance.
 # Right: room for the sensor gland nuts. Bottom: valve gland nuts and cables.
-IN_X0, IN_X1 = -6.0, 68.0
-IN_Y0, IN_Y1 = -8.4, 54.5
+IN_X0, IN_X1 = -11.0, 73.0
+IN_Y0, IN_Y1 = -13.4, 59.5
 
 WALL = 4.4            # wall thickness (room for the cord groove)
 FLOOR = 3.0           # floor thickness
 LID_T = 3.5           # lid plate thickness
 R_OUT = 6.0           # outer vertical corner radius
 R_IN = 2.0            # inner vertical corner radius
-H = 39.0              # inner height, floor top to wall top (lid seat)
+H = 44.0              # inner height, floor top to wall top (lid seat)
 
 STANDOFF_H = 13.5     # board bottom height above the floor (battery + pins)
 STANDOFF_R = 3.5
@@ -88,9 +88,9 @@ GLAND_NUT_L = 6.5     # nut + thread inside the wall
 GLAND_CAP_R = 9.5     # outside body, for the preview only
 GLAND_CAP_L = 22.0
 # (x, z) on the bottom wall: 3 low + 2 high, staggered (valves 1..5).
-GLANDS_BOTTOM = [(13.0, 10.5), (31.0, 10.5), (49.0, 10.5), (22.0, 26.5), (40.0, 26.5)]
+GLANDS_BOTTOM = [(11.0, 11.0), (31.0, 11.0), (51.0, 11.0), (21.0, 29.0), (41.0, 29.0)]
 # (y, z) on the right wall: flow meter J9 and pressure sensor J10.
-GLANDS_RIGHT = [(10.0, 24.0), (28.0, 24.0)]
+GLANDS_RIGHT = [(9.0, 26.0), (31.0, 26.0)]
 # (y, z) on the left wall: optional gland for J3 VM_EXT.
 GLANDS_LEFT = []      # e.g. [(8.5, 28.0)]
 
